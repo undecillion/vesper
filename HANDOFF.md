@@ -188,7 +188,7 @@ repositório ficou público no mesmo dia. O que vier depois é continuação, n�
 - dois destinos que se contradizem: o de Iraê diz "longe de Tavo", e o de Tavo o põe ao lado dela.
 
 **Quebrado:** nada conhecido. O defeito da retomada, achado no teste do handoff, foi corrigido em
-`4e1de8b` (ver a última seção).
+`d86ff11` (ver a última seção).
 
 ---
 
@@ -222,7 +222,7 @@ Os itens 2 e 4 a 7 vêm do `RELATORIO.md`, seção 9 (lá são os itens 1 a 5).
   `finish_reason: "length"`, dobra o `max_tokens` e tenta de novo.
 - **Erros de chave não são repetidos.** HTTP 401, 402 e 403 viram `FalhaChave` e levam à tela da
   chave. Com uma partida em andamento, a `telaChave` recebe o que retomar (`telaChave(erro,
-  retomar)`), e a chave nova continua a partida de onde parou. Até `4e1de8b`, essa tela abria o
+  retomar)`), e a chave nova continua a partida de onde parou. Até `d86ff11`, essa tela abria o
   elenco, e a partida nova apagava a salva. Em 10/12, um 401 "User not found" veio de uma chave lida
   no meio do salvamento do arquivo.
 - **Sem "lembrar", a chave não fica guardada.** A partida fica no `localStorage`, e *Continuar a
@@ -261,7 +261,7 @@ Os itens 2 e 4 a 7 vêm do `RELATORIO.md`, seção 9 (lá são os itens 1 a 5).
 **Quem testou.**
 - Uma conversa nova do Claude Code (modelo Claude Opus 5.5), aberta como subagente em 10/12, às
   13h35. Ela não tinha nada da conversa que fez o projeto: só uma cópia do repositório no commit
-  `a03bc4a` e o pedido abaixo.
+  `ddf30d7` e o pedido abaixo.
 - Levou cerca de 15 minutos e 46 chamadas de ferramenta.
 - A transcrição está em
   [`conversas/subagentes/agent-a6c6a3effa195533a.md`](conversas/subagentes/agent-a6c6a3effa195533a.md).
@@ -291,7 +291,7 @@ Os itens 2 e 4 a 7 vêm do `RELATORIO.md`, seção 9 (lá são os itens 1 a 5).
 - **Por que importa:** no celular, trocar de aplicativo pode recarregar a aba. Assim se perdiam a
   partida e as respostas do fim, que são o único dado do experimento.
 
-**Onde o HANDOFF falhou** (na versão do commit `a03bc4a`):
+**Onde o HANDOFF falhou** (na versão do commit `ddf30d7`):
 1. A seção 2 listava `RELATORIO-COMPLETO.md`, `PROCESSO.md` e `divulgacao/`, que ainda não
    existiam naquele commit. O prazo da entrega e o estado do repositório só apareciam nas conversas
    e no `git log`.
@@ -316,7 +316,7 @@ Nenhum commit e nenhuma chamada paga.
 verdade pelo GitHub Pages, fechando a aba no meio.
 
 **O que foi corrigido:**
-- **O defeito,** em `4e1de8b`. A tela da chave recebe o que retomar e continua a partida de onde
+- **O defeito,** em `d86ff11`. A tela da chave recebe o que retomar e continua a partida de onde
   parou, com o mesmo modelo. Uma partida terminada mostra os destinos sem pedir a chave.
 - **O teste dela virou `ferramentas/testar_pagina.mjs`.** As verificações da retomada foram reescritas
   para o comportamento certo, e entraram outras novas. Depois da correção, passam as 30.
@@ -327,7 +327,7 @@ verdade pelo GitHub Pages, fechando a aba no meio.
   - a tela da chave, na seção 7;
   - as perguntas comparáveis e o juiz cego, na seção 6.
 
-  Os três documentos que faltavam entraram em commits posteriores (`0cc8938`, `edde491` e
-  `e2843e9`).
+  Os três documentos que faltavam entraram em commits posteriores (`7ff9df2`, `1656f39` e
+  `fba974a`).
 - **O próximo passo dela** é agora o passo 1 da seção 6. A correção já foi feita; falta a partida
   com uma chave de verdade.
