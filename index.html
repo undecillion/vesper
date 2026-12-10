@@ -674,29 +674,37 @@ function telaMundo(voltar) {
 
 /* ---------------------------------------------------------------- chave */
 
-function telaChave(erro) {
+/* `retomar`: o que fazer com a chave quando há uma partida em andamento (a salva, se a chave não foi
+   lembrada, ou a que o OpenRouter interrompeu com 401, 402 ou 403). Sem isso a tela levaria ao elenco,
+   e a partida nova apagaria a salva. */
+function telaChave(erro, retomar) {
   const lembrada = guarda.ler(CH_CHAVE) || "";
   const modelo = guarda.ler(CH_MODELO) || M.MODELOS[0].id;
   tela(`<div class="pilha">
-    <div class="marca">antes de começar</div>
+    <div class="marca">${retomar ? "para continuar a partida" : "antes de começar"}</div>
     <h2>A chave do narrador</h2>
     <p>As cenas são escritas na hora por um modelo de linguagem, pelo <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a>. Cole uma chave sua.</p>
     ${erro ? `<p class="aviso">${esc(erro)}</p>` : ""}
     <input class="campo" id="chave" type="password" autocomplete="off" placeholder="sk-or-..." value="${esc(lembrada)}">
-    <select class="campo" id="modelo">${M.MODELOS.map(m => `<option value="${m.id}" ${m.id === modelo ? "selected" : ""}>${esc(m.nome)}</option>`).join("")}</select>
+    ${retomar ? "" : `<select class="campo" id="modelo">${M.MODELOS.map(m => `<option value="${m.id}" ${m.id === modelo ? "selected" : ""}>${esc(m.nome)}</option>`).join("")}</select>`}
     <label class="linha peq"><input type="checkbox" id="lembrar" ${lembrada ? "checked" : ""}> Lembrar a chave neste navegador</label>
     <p class="peq">A chave fica só neste navegador e vai direto ao OpenRouter; esta página não tem servidor. Uma partida faz 7 chamadas ao modelo: com o Sonnet 5.5, a partida gravada custou US$ 0,16, e cada rodada levou uns 8 segundos.</p>
-    <button class="btn" id="seguir">Escolher personagens</button>
+    <button class="btn" id="seguir">${retomar ? "Continuar a partida" : "Escolher personagens"}</button>
     <button class="btn sec" id="voltar">Voltar</button>
-    <p class="peq"><button class="link" id="ensaio">Modo ensaio</button>: sem chave e sem modelo, com texto falso, só para ver o fluxo.</p>
+    ${retomar ? "" : `<p class="peq"><button class="link" id="ensaio">Modo ensaio</button>: sem chave e sem modelo, com texto falso, só para ver o fluxo.</p>`}
   </div>`);
   document.getElementById("voltar").onclick = telaInicio;
-  document.getElementById("ensaio").onclick = () => { cfg = { chave: null, modelo: "ensaio", ensaio: true }; telaElenco(); };
+  if (!retomar) document.getElementById("ensaio").onclick = () => { cfg = { chave: null, modelo: "ensaio", ensaio: true }; telaElenco(); };
   document.getElementById("seguir").onclick = () => {
     const chave = document.getElementById("chave").value.trim();
-    if (!chave) return telaChave("Cole uma chave do OpenRouter, ou use o modo ensaio.");
-    const modelo = document.getElementById("modelo").value;
+    if (!chave) return telaChave(retomar ? "Cole uma chave do OpenRouter para continuar." : "Cole uma chave do OpenRouter, ou use o modo ensaio.", retomar);
     if (document.getElementById("lembrar").checked) guarda.por(CH_CHAVE, chave); else guarda.tirar(CH_CHAVE);
+    if (retomar) {
+      // A partida segue com o mesmo modelo com que começou.
+      cfg = { chave, modelo: (E && E.modelo) || cfg.modelo || M.MODELOS[0].id, ensaio: false };
+      return retomar();
+    }
+    const modelo = document.getElementById("modelo").value;
     guarda.por(CH_MODELO, modelo);
     cfg = { chave, modelo, ensaio: false };
     telaElenco();
@@ -768,7 +776,7 @@ async function proximaRodada() {
 }
 
 function telaErro(e, tentar) {
-  if (e instanceof M.FalhaChave) return telaChave("O OpenRouter recusou a chave (sem crédito ou chave errada). " + e.message.slice(0, 160));
+  if (e instanceof M.FalhaChave) return telaChave("O OpenRouter recusou a chave (sem crédito ou chave errada). " + e.message.slice(0, 160), tentar);
   tela(`<div class="centro">
     <div class="marca">o narrador tropeçou</div>
     <h2>Não deu para escrever esta parte.</h2>
@@ -1018,7 +1026,13 @@ function continuar() {
   if (!E) return telaInicio();
   const chave = guarda.ler(CH_CHAVE);
   cfg = { chave, modelo: E.modelo || M.MODELOS[0].id, ensaio: false };
-  if (!chave) return telaChave("Para continuar, cole a chave de novo.");
+  // Uma partida que já terminou só mostra os destinos: não precisa de chave.
+  if (!chave && !E.cronica) return telaChave("Para continuar, cole a chave de novo.", retomarPartida);
+  retomarPartida();
+}
+
+/* Volta ao ponto em que a partida em E parou. */
+function retomarPartida() {
   cur = E.historia.length - 1;
   const r = E.historia[cur];
   if (E.cronica) return telaDestinos();
