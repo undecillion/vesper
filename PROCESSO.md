@@ -230,7 +230,9 @@ deu errado (F#m79 a F#m81).
    estava fora de questão, e a limpeza levou mais tempo que qualquer outra parte. Um apelido de
    colega ainda passou pela busca por palavra inteira, escondido numa expressão regular. Uma última
    busca, por trecho de palavra, o achou, e os commits da tarde, que ainda não tinham sido
-   publicados, foram reescritos para tirá-lo antes de o repositório abrir.
+   publicados, foram reescritos para tirá-lo antes de o repositório abrir. Com o repositório já
+   aberto, pedi uma releitura atrás de comentários pessoais sem relação com o projeto. Os que
+   apareceram saíram, e o histórico foi reescrito de novo para que não ficassem nos commits.
 
 ---
 

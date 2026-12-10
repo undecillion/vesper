@@ -19,8 +19,8 @@ Além disso, o próprio jogo chama um modelo de linguagem pelo OpenRouter (ver "
   e um por subagente. Um script converteu cada um para Markdown. O script não está aqui porque a
   lista do que ele mascara é, ela mesma, o que não pode sair.
 - **O que ficou:**
-  - todas as minhas mensagens;
-  - todas as respostas em texto do Claude;
+  - as minhas mensagens e as respostas em texto do Claude, menos os comentários pessoais (ver
+    "O que saiu");
   - uma linha por ferramenta que ele usou, com a descrição que ele mesmo deu ("Download the course
     page…") e, para arquivos, o caminho;
   - as perguntas de múltipla escolha que ele me fez, com as opções e a minha resposta;
@@ -32,7 +32,11 @@ Além disso, o próprio jogo chama um modelo de linguagem pelo OpenRouter (ver "
   - o texto dos comandos;
   - o raciocínio interno do modelo;
   - as mensagens automáticas do sistema;
-  - os resumos que o Claude Code escreve quando o contexto enche (fica só uma linha marcando o ponto).
+  - os resumos que o Claude Code escreve quando o contexto enche (fica só uma linha marcando o ponto);
+  - comentários pessoais, meus e do Claude, sem relação com a construção do projeto, e as linhas de
+    ferramenta sobre eles;
+  - as mensagens de outras pessoas num grupo da turma, coladas numa mensagem minha: de cada uma
+    ficou só um resumo, entre colchetes. A resposta do assistente da disciplina ficou inteira.
 - **O que foi mascarado:**
 
   | marca | no lugar de |
@@ -41,7 +45,9 @@ Além disso, o próprio jogo chama um modelo de linguagem pelo OpenRouter (ver "
   | `J1`, `J2`, `J3` | os três colegas que jogaram em 19/11, os mesmos do `REGISTRO.md` |
   | `[outro aluno]`, `[entrada de outro aluno removida]` | logins e repositórios de outros alunos, que apareceram em textos colados do site |
   | `[universo autoral]`, `[mundo de outubro]`, `[personagem do cânone]`, `[pasta do cânone]` e parecidos | o meu universo de ficção inédito e o mundo do experimento de outubro (ver o índice de setembro e outubro) |
-  | `[raiz]`, `[temp]`, `[outra pasta local]`, `~` | caminhos de pastas no meu computador; `[raiz]` é a pasta do projeto |
+  | `[raiz]`, `[temp]` | caminhos de pastas no meu computador; `[raiz]` é a pasta do projeto |
+  | `[histórico do Claude Code]`, `[memória do Claude Code]` | a pasta onde o Claude Code guarda as sessões, e as notas de memória que ele leva de uma sessão para outra |
+  | `[nomes removidos]` | as listas de quem apresentava em cada data, copiadas do calendário da disciplina |
   | `[link do Drive removido]`, `[link do Meet removido]` | links privados |
 
 - **Âncoras:** cada mensagem tem um número (`m1`, `m2`, …) e uma âncora, para o `PROCESSO.md`
@@ -54,6 +60,9 @@ Além disso, o próprio jogo chama um modelo de linguagem pelo OpenRouter (ver "
   apareceu foi mascarado, e a busca foi repetida até não sobrar nada. A última passagem procurou
   também por trecho de palavra e achou um apelido escondido numa expressão regular. Os commits que
   o continham ainda não tinham sido publicados e foram reescritos antes de o repositório abrir.
+  Com o repositório já aberto, reli as conversas inteiras atrás de comentários pessoais sem relação
+  com o projeto. Os que apareceram saíram, e os commits já publicados foram reescritos de novo,
+  para que também não ficassem no histórico.
 
 ## O que não está aqui
 
