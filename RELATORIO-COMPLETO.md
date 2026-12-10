@@ -81,7 +81,7 @@ Horários de Brasília. Antes de 10/12 não havia repositório: o projeto nasceu
 | 10/12, 02h57 a 06h41 | Vésper: desenho (V#m86), jogo e ferramentas (V#m87 a V#m92), virada para o jogo solo (V#m93 a V#m101), "a sua noite" (V#m102 a V#m107), partida gravada (V#m117 a V#m136), slides (V#m137 a V#m141), repositório e Pages (V#m142 a V#m148). | V |
 | 10/12, 06h29 | Primeiro commit, `157b01d`, com a versão final inteira e o código de 19/11 em `historico/`. Depois, `223fb95`, que tira do REGISTRO o link do repositório, então privado. | `git log` |
 | 10/12, 8h | Apresentação de 5 minutos, presencial, sobre o que mudou desde 19/11. | `apresentacao/` |
-| 10/12, tarde | Entrega final: `13d4070` (chave por variável de ambiente), `cf9e5fb` (conversas), `f6aaf2b` (apresentações), `2e15cf7` (HANDOFF e AGENTS), `292741a` (correção visual), `fe74748` (divulgação), `c4e60a2` (PROCESSO), `0221629` (este relatório), `c48753a` (README), `12e254c` (correção da retomada, achada no teste do handoff), depois o teste do handoff no HANDOFF e a última exportação das conversas. | `git log`; E |
+| 10/12, tarde | Entrega final: `13d4070` (chave por variável de ambiente), `67d15da` (conversas), `f37a9bd` (apresentações), `a03bc4a` (HANDOFF e AGENTS), `21e713f` (correção visual), `e2843e9` (divulgação), `0cc8938` (PROCESSO), `edde491` (este relatório), `92a7d56` (README), `4e1de8b` (correção da retomada, achada no teste do handoff), depois o teste do handoff no HANDOFF e a última exportação das conversas. | `git log`; E |
 
 ---
 
@@ -147,7 +147,7 @@ Horários de Brasília. Antes de 10/12 não havia repositório: o projeto nasceu
     marcar "lembrar";
   - **retomada:** *Continuar a partida salva* volta ao ponto em que a partida parou. Sem a chave
     lembrada, ou depois de um erro de chave, a `telaChave` recebe o que retomar e continua a partida
-    em vez de começar outra (corrigido em `12e254c`);
+    em vez de começar outra (corrigido em `4e1de8b`);
   - **atalhos de endereço:** `#demo`, `#demo:N`, `#demo:N:Nome`, `#demo:fim`, `#ensaio`;
   - **as três perguntas:** "De quem é esta história?", "Você sabe contar o que aconteceu com outro
     personagem?" e "O que mais fez as histórias parecerem uma só?";
@@ -287,7 +287,7 @@ caminho com mais detalhe técnico.
   - Ela jogou a página com um OpenRouter falso e achou um defeito real: retomar uma partida sem a
     chave lembrada, ou depois de um 402, começava outra e apagava a salva.
   - Também apontou cinco falhas do HANDOFF.
-  - Vieram em seguida a correção (`12e254c`), o teste dela adaptado
+  - Vieram em seguida a correção (`4e1de8b`), o teste dela adaptado
     (`ferramentas/testar_pagina.mjs`) e o HANDOFF revisto (`HANDOFF.md`, seção "Teste do handoff").
 - `yrv` decidiu fazer os documentos antes de abrir o repositório (E#m160).
 
@@ -308,9 +308,9 @@ caminho com mais detalhe técnico.
 | Laço de espera que repetiria chamadas pagas | 10/12 | A própria IA parou e refez o laço para sair em qualquer erro que não fosse de chave (V#m123). |
 | O Edge sem janela não fica mais estreito que ~500 px | 10/12 | Prints de celular com 520 px (V#m90). |
 | O link do repositório privado dava 404 no REGISTRO | 10/12 | Saiu o link (`223fb95`). |
-| A limpeza das conversas | 10/12, tarde | Várias passagens: resumos automáticos fora; texto dos comandos fora; regras para logins de outros alunos, um código do universo e nomes de arquivos do cânone. A última busca zerou (`conversas/LEIA-ME.md`). |
-| O selo "escolhida" cobria o texto de uma opção longa | 10/12, tarde | Visto num print da divulgação e corrigido (`292741a`). |
-| Retomar uma partida sem a chave lembrada, ou depois de um 402, começava outra e apagava a salva | 10/12, tarde (teste do handoff) | A tela da chave passou a continuar a partida (`12e254c`). As 30 verificações do `ferramentas/testar_pagina.mjs` passam. |
+| A limpeza das conversas | 10/12, tarde | Várias passagens: resumos automáticos fora; texto dos comandos fora; regras para logins de outros alunos, um código do universo e nomes de arquivos do cânone. Depois, duas correções: o exportador marcava como recusa qualquer leitura de arquivo que citasse a frase de recusa, e um apelido de colega escondido numa expressão regular escapava da busca por palavra inteira. Uma busca por trecho de palavra o achou, e os commits da tarde, ainda não publicados, foram reescritos para tirá-lo. A última busca zerou (`conversas/LEIA-ME.md`). |
+| O selo "escolhida" cobria o texto de uma opção longa | 10/12, tarde | Visto num print da divulgação e corrigido (`21e713f`). |
+| Retomar uma partida sem a chave lembrada, ou depois de um 402, começava outra e apagava a salva | 10/12, tarde (teste do handoff) | A tela da chave passou a continuar a partida (`4e1de8b`). As 30 verificações do `ferramentas/testar_pagina.mjs` passam. |
 
 **Becos sem saída ainda abertos:**
 - a validação não impõe o limite de palavras, e uma cena da partida gravada tem 64 palavras para um

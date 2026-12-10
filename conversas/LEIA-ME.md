@@ -51,7 +51,9 @@ Além disso, o próprio jogo chama um modelo de linguagem pelo OpenRouter (ver "
 - **Conferência:** depois da conversão, uma busca automática procurou nos arquivos e-mails,
   telefones, chaves de API, nomes dos colegas, links privados e os termos do universo autoral,
   inclusive palavras do material privado de outubro que não aparecem no material público. O que
-  apareceu foi mascarado, e a busca foi repetida até não sobrar nada.
+  apareceu foi mascarado, e a busca foi repetida até não sobrar nada. A última passagem procurou
+  também por trecho de palavra e achou um apelido escondido numa expressão regular. Os commits que
+  o continham ainda não tinham sido publicados e foram reescritos antes de o repositório abrir.
 
 ## O que não está aqui
 

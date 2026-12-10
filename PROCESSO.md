@@ -202,14 +202,14 @@ deu errado (F#m79 a F#m81).
    repositório público, e eu troco o link na página do experimento (E#m157 e E#m160).
 3. **O que saiu, um commit por parte:**
    - a chave pela variável de ambiente e o `.env.example` (`13d4070`);
-   - as conversas limpas (`cf9e5fb`);
-   - as apresentações em PDF (`f6aaf2b`);
-   - o `HANDOFF.md` e o `AGENTS.md` (`2e15cf7`);
-   - uma correção visual no jogo, achada nos prints (`292741a`);
-   - a divulgação (`fe74748`);
-   - este `PROCESSO.md` (`c4e60a2`), o `RELATORIO-COMPLETO.md` (`0221629`) e o README atualizado
-     (`c48753a`);
-   - a correção de um defeito do jogo achado no teste do handoff (`12e254c`), e o teste em si, no
+   - as conversas limpas (`67d15da`);
+   - as apresentações em PDF (`f37a9bd`);
+   - o `HANDOFF.md` e o `AGENTS.md` (`a03bc4a`);
+   - uma correção visual no jogo, achada nos prints (`21e713f`);
+   - a divulgação (`e2843e9`);
+   - este `PROCESSO.md` (`0cc8938`), o `RELATORIO-COMPLETO.md` (`edde491`) e o README atualizado
+     (`92a7d56`);
+   - a correção de um defeito do jogo achado no teste do handoff (`4e1de8b`), e o teste em si, no
      `HANDOFF.md`.
 4. **O que aceitei:**
    - as escolhas que a IA fez sozinha depois que interrompi as perguntas dela (E#m156): a sessão de
@@ -224,10 +224,13 @@ deu errado (F#m79 a F#m81).
      termos do universo, repetida até zerar (`conversas/LEIA-ME.md`);
    - o teste do handoff com uma IA sem contexto, que achou um defeito real no jogo: retomar uma
      partida sem a chave lembrada começava outra e apagava a salva. Foi corrigido, e o teste dela,
-     adaptado, passa nas 30 verificações (`12e254c`; `HANDOFF.md`, seção "Teste do handoff").
+     adaptado, passa nas 30 verificações (`4e1de8b`; `HANDOFF.md`, seção "Teste do handoff").
 7. **Onde travou:** nas conversas. Os registros têm o que entrou no contexto da IA, inclusive o meu
    universo, dados de colegas e textos colados do grupo. Publicar o arquivo bruto do Claude Code
-   estava fora de questão, e a limpeza levou mais tempo que qualquer outra parte.
+   estava fora de questão, e a limpeza levou mais tempo que qualquer outra parte. Um apelido de
+   colega ainda passou pela busca por palavra inteira, escondido numa expressão regular. Uma última
+   busca, por trecho de palavra, o achou, e os commits da tarde, que ainda não tinham sido
+   publicados, foram reescritos para tirá-lo antes de o repositório abrir.
 
 ---
 
