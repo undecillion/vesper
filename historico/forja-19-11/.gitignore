@@ -1,0 +1,4 @@
+.chave_openrouter
+dados/
+__pycache__/
+cloudflared.exe

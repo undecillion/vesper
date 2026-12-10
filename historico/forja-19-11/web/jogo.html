@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16110d">
+<title>Forja</title>
+<style>
+:root{
+  --bg:#16110d; --bg2:#1f1813; --card:#241c16; --linha:#3a2e25;
+  --tinta:#f1e8dc; --fraca:#a8998a; --brasa:#ff7a3d; --brasa2:#ffb36b;
+  --eco:#6fb6ff; --eco-bg:#14202c; --ev:#ffd166; --ev-bg:#2a2210; --ok:#7bd88f;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#fbf6ef; --bg2:#f3ebe0; --card:#fff; --linha:#e4d8c8;
+  --tinta:#211a14; --fraca:#7a6c5e; --brasa:#d9531e; --brasa2:#b8461a;
+  --eco:#1f6fbf; --eco-bg:#eaf3fc; --ev:#8a6100; --ev-bg:#fff6dc; --ok:#2f8a46;
+  color-scheme:light;
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tinta)}
+body{font:17px/1.5 var(--sans);min-height:100vh;min-height:100dvh}
+main{max-width:34rem;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+h1,h2,h3{margin:0;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input{font:inherit;color:var(--tinta)}
+
+/* marca */
+.marca{font:800 .8rem/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--brasa)}
+.marca::before{content:"◆ ";letter-spacing:0}
+
+/* telas centrais */
+.centro{min-height:calc(100dvh - 48px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.grande{font:700 2.4rem/1.05 var(--serif)}
+.sub{color:var(--fraca);font-size:1.05rem}
+.campo{width:100%;padding:16px;border-radius:14px;border:2px solid var(--linha);background:var(--card);font-size:1.1rem;outline:none}
+.campo:focus{border-color:var(--brasa)}
+.btn{display:block;width:100%;padding:16px 18px;border-radius:14px;background:var(--brasa);color:#1a0d05;font-weight:700;font-size:1.08rem;text-align:center;transition:transform .08s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.45}
+.btn.sec{background:transparent;color:var(--fraca);border:2px solid var(--linha)}
+.pulso{width:14px;height:14px;border-radius:50%;background:var(--brasa);box-shadow:0 0 0 0 var(--brasa);animation:pulso 1.6s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(255,122,61,.6)}70%{box-shadow:0 0 0 18px rgba(255,122,61,0)}100%{box-shadow:0 0 0 0 rgba(255,122,61,0)}}
+
+/* fundação */
+.progresso{display:flex;gap:6px}
+.progresso i{flex:1;height:5px;border-radius:3px;background:var(--linha)}
+.progresso i.f{background:var(--brasa)}
+.pergunta{font:700 1.9rem/1.12 var(--serif);margin:6px 0 4px}
+.opcoes{display:grid;gap:10px}
+.opcao{display:block;width:100%;text-align:left;padding:18px;border-radius:14px;background:var(--card);border:2px solid var(--linha);font-size:1.1rem;font-weight:600;transition:transform .08s,border-color .15s}
+.opcao:active{transform:scale(.98);border-color:var(--brasa)}
+
+/* forjando */
+.forja{font:700 2rem/1.1 var(--serif)}
+.faiscas{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.faiscas span{width:10px;height:10px;border-radius:50%;background:var(--brasa);animation:faisca 1s infinite ease-in-out}
+.faiscas span:nth-child(2){animation-delay:.15s}.faiscas span:nth-child(3){animation-delay:.3s}
+@keyframes faisca{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-10px);opacity:1}}
+
+/* cânone */
+.mundo{font:700 2.3rem/1.05 var(--serif)}
+.leis{display:grid;gap:10px;margin:14px 0 18px}
+.lei{padding:14px 14px 12px;border-radius:14px;background:var(--card);border:1px solid var(--linha);font-family:var(--serif);font-size:1.08rem;line-height:1.4}
+.lei.meu{border:2px solid var(--brasa)}
+.autoria{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font:600 .78rem/1 var(--sans);color:var(--fraca)}
+.chip{padding:5px 8px;border-radius:999px;background:var(--bg2)}
+.chip.voce{background:var(--brasa);color:#1a0d05}
+
+/* personagens */
+.pers{display:grid;gap:10px;margin:12px 0}
+.pcard{text-align:left;width:100%;padding:16px;border-radius:16px;background:var(--card);border:2px solid var(--linha)}
+.pcard:active{border-color:var(--brasa)}
+.pcard b{display:block;font:700 1.35rem/1.1 var(--serif)}
+.pcard .papel{color:var(--brasa);font-weight:600;font-size:.95rem;margin:2px 0 6px}
+.pcard .desejo{color:var(--fraca);font-size:.95rem}
+.ou{display:flex;gap:8px;margin-top:6px}
+.ou .campo{padding:13px 14px;font-size:1rem;min-width:0;flex:1}
+.ou .btn{width:auto;padding:13px 16px}
+
+/* feed */
+.topo{position:sticky;top:0;z-index:5;margin:-16px -16px 10px;padding:12px 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha);display:flex;align-items:center;gap:10px}
+.topo .quem{flex:1;min-width:0}
+.topo .quem b{display:block;font:700 1.05rem/1.2 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topo .quem span{font-size:.8rem;color:var(--fraca)}
+.topo button{padding:8px 12px;border-radius:999px;border:1px solid var(--linha);font-size:.85rem;color:var(--fraca)}
+.feed{display:flex;flex-direction:column;gap:12px}
+.card{padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--linha);animation:entra .35s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card.antiga{opacity:.62}
+.card .texto{font:1.13rem/1.5 var(--serif)}
+.selo{display:inline-flex;flex-wrap:wrap;max-width:100%;gap:6px;align-items:center;font:700 .75rem/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:6px 9px;border-radius:999px;margin-bottom:10px}
+.selo.cruz{background:var(--brasa);color:#1a0d05}
+.selo.evento{background:var(--ev);color:#1d1600}
+.card.eco{background:var(--eco-bg);border-color:var(--eco)}
+.card.eco .de{font:700 .85rem/1.3 var(--sans);color:var(--eco);margin-bottom:6px}
+.card.evento{background:var(--ev-bg);border:2px solid var(--ev)}
+.card.evento .de{font:800 .8rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ev);margin-bottom:8px}
+.card.evento .texto{font-weight:700}
+.card.final{border:2px solid var(--brasa)}
+.card.final h3{font:700 1.4rem/1.15 var(--serif);margin-bottom:8px;color:var(--brasa)}
+.reacoes{display:flex;align-items:center;gap:8px;margin-top:12px}
+.reacoes .rot{font-size:.85rem;color:var(--fraca);margin-right:auto}
+.reacoes button{font-size:1.5rem;width:52px;height:44px;border-radius:12px;background:var(--bg2);border:2px solid transparent;filter:grayscale(.6);transition:transform .1s}
+.reacoes button.sel{border-color:var(--brasa);filter:none;transform:scale(1.08)}
+.reacoes.peq button{font-size:1.15rem;width:42px;height:36px}
+.reacoes.gate .rot{color:var(--brasa);font-weight:700}
+.escolhas{display:grid;gap:8px;margin-top:12px}
+.escolha{text-align:left;padding:14px 16px;border-radius:12px;background:var(--brasa);color:#1a0d05;font-weight:700}
+.escolha.livre{background:transparent;color:var(--fraca);border:2px dashed var(--linha);font-weight:600}
+.feita{margin-top:10px;font-size:.9rem;color:var(--brasa);font-weight:600}
+.carregando{display:flex;align-items:center;gap:12px;color:var(--fraca);font-style:italic}
+.carregando .faiscas{margin:0}
+.erro{border-color:#c0392b}
+.aviso{font-size:.85rem;color:var(--fraca);text-align:center;margin-top:8px}
+
+/* folha de leis */
+.folha{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}
+.folha>div{width:100%;max-width:34rem;margin:0 auto;max-height:85vh;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:20px 16px 28px}
+
+/* finais */
+.finais{margin-top:18px;padding:18px 16px;border-radius:18px;background:var(--bg2);border:2px solid var(--brasa)}
+.finais .pergunta{font-size:1.45rem}
+.numeros{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0}
+.numeros div{padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--linha)}
+.numeros b{display:block;font:700 2rem/1 var(--serif);color:var(--brasa)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+"use strict";
+const $app = document.getElementById("app");
+const L = (() => { try { return window.localStorage; } catch { return null; } })();
+const lget = k => { try { return L ? L.getItem(k) : null; } catch { return null; } };
+const lset = (k, v) => { try { L && (v === null ? L.removeItem(k) : L.setItem(k, v)); } catch {} };
+
+const PID_URL = new URLSearchParams(location.search).get("pid");  // abrir a tela de um jogador (teste)
+const S = {
+  pid: PID_URL || lget("forja_pid"), v: -1, e: null, feed: [], ultimoN: 0,
+  viuCanone: lget("forja_viu") === "1", leis: false, livre: {}, ocupado: false,
+  respostasLocais: {}, fraseLocal: null, finaisLocais: {}, sig: "",
+};
+const REAC = [["fogo", "🔥"], ["ok", "😐"], ["sono", "😴"]];
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+async function api(caminho, corpo) {
+  try {
+    const r = await fetch(caminho, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pid: S.pid, ...corpo }) });
+    return await r.json();
+  } catch { return { ok: false, erro: "sem conexão" }; }
+}
+
+async function consultar() {
+  if (!S.pid) return desenhar(true);
+  try {
+    const r = await fetch(`/api/estado?pid=${encodeURIComponent(S.pid)}&v=${S.v}`, { cache: "no-store" });
+    if (r.status === 404) { S.pid = null; lset("forja_pid", null); lset("forja_viu", null); S.viuCanone = false; return desenhar(true); }
+    const e = await r.json();
+    if (e.feed) { S.feed = e.feed; S.v = e.v; }
+    S.e = e;
+    desenhar();
+  } catch { /* sem rede: tenta de novo no próximo ciclo */ }
+}
+setInterval(consultar, 1500);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) consultar(); });
+
+/* ------------------------------------------------------------------ desenho
+   Só redesenha quando algo relevante muda, e preserva o que estiver sendo digitado. */
+function desenhar(forcar) {
+  const e = S.e;
+  const sig = JSON.stringify([S.pid, e && [e.fase, e.v, e.n, e.prontos, e.eu, e.erro_global, (e.ofertas || []).map(o => o.idx), !!e.canone],
+    S.viuCanone, S.leis, S.livre, S.ocupado, S.respostasLocais, S.fraseLocal, S.finaisLocais]);
+  if (!forcar && sig === S.sig) return;
+  S.sig = sig;
+  const foco = document.activeElement && document.activeElement.id;
+  const valores = {};
+  $app.querySelectorAll("input[id]").forEach(i => valores[i.id] = i.value);
+  const n0 = S.ultimoN;
+
+  $app.innerHTML = tela();
+
+  for (const [id, v] of Object.entries(valores)) { const i = document.getElementById(id); if (i) i.value = v; }
+  if (foco) { const i = document.getElementById(foco); if (i) { i.focus(); try { i.setSelectionRange(i.value.length, i.value.length); } catch {} } }
+  const nAgora = S.feed.length + (e && e.eu && e.eu.gerando ? 1 : 0);
+  if (nAgora > n0 && e && e.eu && e.eu.personagem) {
+    requestAnimationFrame(() => window.scrollTo({ top: document.body.scrollHeight, behavior: n0 ? "smooth" : "auto" }));
+  }
+  S.ultimoN = nAgora;
+}
+
+function tela() {
+  if (!S.pid) return telaEntrada();
+  const e = S.e;
+  if (!e) return `<div class="centro"><div class="marca">Forja</div><div class="faiscas"><span></span><span></span><span></span></div></div>`;
+  if (e.fase === "espera") return telaEspera();
+  if (e.fase === "fundacao") return telaFundacao();
+  if (e.fase === "forjando") return telaForjando();
+  if (!e.canone) return telaForjando();
+  if (S.leis) return telaJogo() + folhaLeis();
+  if (!e.eu.personagem && !S.viuCanone) return telaCanone();
+  if (!e.eu.personagem) return telaPersonagem();
+  return telaJogo();
+}
+
+/* ------------------------------------------------------------------ entrada */
+function telaEntrada() {
+  return `<div class="centro">
+    <div class="marca">Forja</div>
+    <h1 class="grande">Um mundo feito por todos.<br>Uma história para cada um.</h1>
+    <p class="sub">Leva 30 minutos. É só tocar em botões, e às vezes escrever uma frase.</p>
+    <input id="apelido" class="campo" maxlength="24" placeholder="Seu nome ou apelido" autocomplete="off" autofocus
+      onkeydown="if(event.key==='Enter')entrar()">
+    <button class="btn" onclick="entrar()">Entrar</button>
+  </div>`;
+}
+async function entrar() {
+  const ap = (document.getElementById("apelido").value || "").trim();
+  if (!ap) return document.getElementById("apelido").focus();
+  const r = await api("/api/entrar", { apelido: ap });
+  if (r.pid) { S.pid = r.pid; lset("forja_pid", r.pid); S.v = -1; consultar(); }
+}
+
+/* ------------------------------------------------------------------ espera */
+function telaEspera() {
+  const e = S.e;
+  return `<div class="centro">
+    <div class="marca">Forja</div>
+    <div class="pulso"></div>
+    <h1 class="grande">Você entrou como ${esc(e.eu.apelido)}.</h1>
+    <p class="sub">${e.n} ${e.n === 1 ? "pessoa já está" : "pessoas já estão"} aqui. Olhe o Meet: já vai começar.</p>
+    <p class="sub">Primeiro, a turma inventa um mundo. Depois, cada um vive uma história nele, e as histórias se cruzam.</p>
+  </div>`;
+}
+
+/* ------------------------------------------------------------------ fundação */
+function telaFundacao() {
+  const e = S.e;
+  const resp = { ...e.eu.respostas, ...S.respostasLocais };
+  const ps = e.perguntas;
+  const prox = ps.find(p => !resp[p.id]);
+  const feitas = ps.filter(p => resp[p.id]).length;
+  const barra = `<div class="progresso">${ps.map(p => `<i class="${resp[p.id] ? "f" : ""}"></i>`).join("")}<i class="${(e.eu.frase !== null || S.fraseLocal !== null) ? "f" : ""}"></i></div>`;
+  if (prox) {
+    return `<div class="centro">
+      ${barra}
+      <div class="marca">Fundação · ${feitas + 1} de ${ps.length + 1}</div>
+      <h2 class="pergunta">${esc(prox.titulo)}</h2>
+      <div class="opcoes">${prox.opcoes.map(o =>
+        `<button class="opcao" onclick="votar('${prox.id}','${o.id}')">${esc(o.texto)}</button>`).join("")}</div>
+    </div>`;
+  }
+  if (e.eu.frase === null && S.fraseLocal === null) {
+    return `<div class="centro">
+      ${barra}
+      <div class="marca">Fundação · ${ps.length + 1} de ${ps.length + 1}</div>
+      <h2 class="pergunta">Uma verdade deste mundo</h2>
+      <p class="sub">Uma frase. Vai virar lei. Ex.: <i>Os gatos sabem quando alguém vai mentir.</i></p>
+      <input id="frase" class="campo" maxlength="110" placeholder="Escreva aqui…" autocomplete="off"
+        onkeydown="if(event.key==='Enter')mandarFrase(false)">
+      <button class="btn" onclick="mandarFrase(false)">Pôr no mundo</button>
+      <button class="btn sec" onclick="mandarFrase(true)">Pular</button>
+    </div>`;
+  }
+  return `<div class="centro">
+    ${barra}
+    <div class="pulso"></div>
+    <h1 class="grande">Pronto. O seu pedaço está no mundo.</h1>
+    <p class="sub">${e.prontos ?? "?"} de ${e.n} já terminaram. Quando a turma fechar, a máquina vai forjar o mundo, e ela é obrigada a fazer caber tudo, até o que brigar entre si.</p>
+  </div>`;
+}
+async function votar(q, o) {
+  S.respostasLocais[q] = o;
+  desenhar(true);
+  await api("/api/responder", { q, o });
+}
+async function mandarFrase(pular) {
+  const t = pular ? "" : (document.getElementById("frase").value || "").trim();
+  if (!pular && !t) return document.getElementById("frase").focus();
+  S.fraseLocal = t;
+  desenhar(true);
+  await api("/api/frase", { texto: t });
+}
+
+/* ------------------------------------------------------------------ forjando */
+function telaForjando() {
+  return `<div class="centro" style="text-align:center">
+    <div class="marca">Forja</div>
+    <div class="faiscas"><span></span><span></span><span></span></div>
+    <h1 class="forja">Forjando o mundo…</h1>
+    <p class="sub">A máquina está fazendo caber tudo o que a turma escolheu e escreveu. Nada pode ficar de fora.</p>
+    ${S.e && S.e.erro_global ? `<p class="sub">${esc(S.e.erro_global)}</p>` : ""}
+  </div>`;
+}
+
+/* ------------------------------------------------------------------ cânone */
+function htmlLeis(leis) {
+  return `<div class="leis">${leis.map(l => {
+    const nomes = l.autores.slice(0, 3).map(a => `<span class="chip">${esc(a)}</span>`).join("");
+    const mais = l.n_autores > 3 ? `<span class="chip">+${l.n_autores - 3}</span>` : "";
+    return `<div class="lei ${l.meu ? "meu" : ""}">${esc(l.texto)}
+      <div class="autoria">${l.meu ? `<span class="chip voce">você está aqui</span>` : ""}${nomes}${mais}</div></div>`;
+  }).join("")}</div>`;
+}
+function telaCanone() {
+  const c = S.e.canone;
+  const meus = c.leis.filter(l => l.meu).length;
+  return `<div>
+    <div class="marca" style="margin-top:8px">O mundo que vocês fizeram</div>
+    <h1 class="mundo" style="margin:10px 0 6px">${esc(c.nome)}</h1>
+    <p class="sub" style="margin:0">${esc(c.frase)}</p>
+    ${meus ? `<p class="sub" style="color:var(--brasa);font-weight:600;margin:12px 0 0">Você está em ${meus} ${meus === 1 ? "lei" : "leis"}.</p>` : ""}
+    ${htmlLeis(c.leis)}
+    <button class="btn" onclick="viCanone()">Entrar no mundo →</button>
+  </div>`;
+}
+function viCanone() { S.viuCanone = true; lset("forja_viu", "1"); desenhar(true); window.scrollTo(0, 0); }
+
+/* ------------------------------------------------------------------ personagem */
+function telaPersonagem() {
+  const e = S.e;
+  if (e.eu.gerando) return `<div class="centro" style="text-align:center"><div class="faiscas"><span></span><span></span><span></span></div>
+    <h1 class="forja">Criando quem você inventou…</h1></div>`;
+  const of = e.ofertas || [];
+  return `<div>
+    <div class="marca" style="margin-top:8px">${esc(e.canone.nome)}</div>
+    <h1 class="grande" style="margin:10px 0 4px">Quem é você?</h1>
+    <p class="sub" style="margin:0">Toque em um. As outras pessoas estão escolhendo também, e vocês vão se cruzar.</p>
+    ${e.eu.erro ? `<p class="sub" style="color:var(--brasa)">${esc(e.eu.erro)}</p>` : ""}
+    <div class="pers">${of.map(p => `<button class="pcard" onclick="pegar(${p.idx})">
+      <b>${esc(p.nome)}</b><div class="papel">${esc(p.papel)}</div><div class="desejo">Quer: ${esc(p.desejo)}</div></button>`).join("")}</div>
+    <p class="sub" style="margin:14px 0 4px">Ou invente, em uma frase:</p>
+    <div class="ou"><input id="livre_pers" class="campo" maxlength="120" placeholder="Ex.: uma ladra de sombras com medo de água" autocomplete="off"
+      onkeydown="if(event.key==='Enter')inventar()"><button class="btn" onclick="inventar()">Ir</button></div>
+  </div>`;
+}
+async function pegar(idx) {
+  if (S.ocupado) return;
+  S.ocupado = true;
+  const r = await api("/api/personagem", { idx });
+  S.ocupado = false;
+  if (!r.ok && r.erro) alert(r.erro);
+  consultar();
+}
+async function inventar() {
+  const t = (document.getElementById("livre_pers").value || "").trim();
+  if (!t) return document.getElementById("livre_pers").focus();
+  await api("/api/personagem", { texto: t });
+  consultar();
+}
+
+/* ------------------------------------------------------------------ jogo */
+function atual() {
+  // a cena que espera decisão: última cena sem escolha, se o jogo estiver aberto
+  if (S.e.fase !== "jogo") return null;
+  for (let i = S.feed.length - 1; i >= 0; i--) {
+    const c = S.feed[i];
+    if (c.tipo === "cena") return c.escolha ? null : c;
+  }
+  return null;
+}
+function telaJogo() {
+  const e = S.e, p = e.eu.personagem || {};
+  const cur = atual();
+  // a cena ativa vai para o fim, depois dos ecos e eventos que chegaram enquanto você lia
+  const lista = S.feed.filter(c => c !== cur);
+  if (cur) lista.push(cur);
+  let html = `<div class="topo"><div class="quem"><b>${esc(p.nome || e.eu.apelido)}</b><span>${esc(p.papel || "")} · ${esc(e.canone.nome)}</span></div>
+    <button onclick="S.leis=true;desenhar(true)">📜 leis</button></div><div class="feed">`;
+  html += lista.map(c => htmlCard(c, c === cur)).join("");
+  if (e.eu.gerando) html += `<div class="card carregando"><div class="faiscas"><span></span><span></span><span></span></div>a história está se escrevendo…</div>`;
+  else if (e.eu.erro) html += `<div class="card erro"><div class="texto">${esc(e.eu.erro)}</div><div class="escolhas"><button class="escolha" onclick="tentar()">Tentar de novo</button></div></div>`;
+  html += `</div>`;
+  if (e.fase === "final" || e.fase === "fim") html += htmlFinais();
+  return html;
+}
+function htmlReacoes(c, gate) {
+  const rot = gate && !c.reacao ? "Prendeu? Toque para seguir" : (c.tipo === "cena" || c.tipo === "final" ? "Prendeu?" : "");
+  return `<div class="reacoes ${gate ? "gate" : ""} ${c.tipo === "eco" || c.tipo === "evento" ? "peq" : ""}">
+    <span class="rot">${rot}</span>
+    ${REAC.map(([k, em]) => `<button class="${c.reacao === k ? "sel" : ""}" onclick="reagir(${c.id},'${k}')" aria-label="${k}">${em}</button>`).join("")}
+  </div>`;
+}
+function htmlCard(c, ativa) {
+  if (c.tipo === "eco") {
+    return `<div class="card eco"><div class="de">📨 ${esc(c.de.nome)} <span style="opacity:.75">· ${esc(c.de.apelido)}</span> mexeu com você</div>
+      <div class="texto">${esc(c.texto)}</div>${htmlReacoes(c, false)}</div>`;
+  }
+  if (c.tipo === "evento") {
+    return `<div class="card evento"><div class="de">⚡ No mundo inteiro, agora</div><div class="texto">${esc(c.texto)}</div>${htmlReacoes(c, false)}</div>`;
+  }
+  if (c.tipo === "final") {
+    return `<div class="card final"><h3>${esc(c.titulo || "Fim")}</h3><div class="texto">${esc(c.texto)}</div>${htmlReacoes(c, false)}</div>`;
+  }
+  const selos = [];
+  if (c.com) selos.push(`<span class="selo cruz">⚔ cruzou com ${esc(c.com.nome)} · ${esc(c.com.apelido)}</span>`);
+  if ((c.tags || []).includes("evento")) selos.push(`<span class="selo evento">⚡ evento</span>`);
+  let corpo = `<div class="card ${!ativa && c.escolha ? "antiga" : ""}">${selos.length ? `<div>${selos.join(" ")}</div>` : ""}
+    <div class="texto">${esc(c.texto)}</div>`;
+  corpo += htmlReacoes(c, ativa);
+  if (ativa && c.reacao && !S.e.eu.gerando) {
+    const k = "livre_" + c.id;
+    corpo += `<div class="escolhas">${c.opcoes.map((o, i) =>
+      `<button class="escolha" onclick="escolher(${c.id},${i})">${esc(o)}</button>`).join("")}
+      ${S.livre[c.id]
+        ? `<div class="ou"><input id="${k}" class="campo" maxlength="120" placeholder="O que você faz? Uma frase." autocomplete="off"
+            onkeydown="if(event.key==='Enter')escreverEscolha(${c.id})"><button class="btn" onclick="escreverEscolha(${c.id})">Ir</button></div>`
+        : `<button class="escolha livre" onclick="S.livre[${c.id}]=true;desenhar(true);setTimeout(()=>{const i=document.getElementById('${k}');i&&i.focus()},30)">✎ Fazer outra coisa…</button>`}
+    </div>`;
+  }
+  if (c.escolha) corpo += `<div class="feita">→ você: ${esc(c.escolha.texto)}</div>`;
+  return corpo + `</div>`;
+}
+async function reagir(id, r) {
+  const c = S.feed.find(c => c.id === id);
+  if (c) c.reacao = r;
+  S.sig = ""; desenhar(true);
+  await api("/api/reagir", { card: id, r });
+}
+async function escolher(id, i) {
+  if (S.ocupado) return;
+  S.ocupado = true;
+  const c = S.feed.find(c => c.id === id);
+  if (c) c.escolha = { texto: c.opcoes[i], escrita: false };
+  if (S.e) S.e.eu.gerando = true;
+  desenhar(true);
+  await api("/api/escolher", { card: id, opcao: i });
+  S.ocupado = false;
+  consultar();
+}
+async function escreverEscolha(id) {
+  const i = document.getElementById("livre_" + id);
+  const t = (i && i.value || "").trim();
+  if (!t) return i && i.focus();
+  if (S.ocupado) return;
+  S.ocupado = true;
+  const c = S.feed.find(c => c.id === id);
+  if (c) c.escolha = { texto: t, escrita: true };
+  if (S.e) S.e.eu.gerando = true;
+  desenhar(true);
+  await api("/api/escolher", { card: id, texto: t });
+  S.ocupado = false;
+  consultar();
+}
+async function tentar() { await api("/api/tentar", {}); consultar(); }
+
+function folhaLeis() {
+  const c = S.e.canone;
+  return `<div class="folha" onclick="if(event.target===this){S.leis=false;desenhar(true)}"><div>
+    <div class="marca">Leis do mundo</div><h2 class="mundo" style="font-size:1.8rem;margin:8px 0 4px">${esc(c.nome)}</h2>
+    <p class="sub" style="margin:0">${esc(c.frase)}</p>${htmlLeis(c.leis)}
+    <button class="btn sec" onclick="S.leis=false;desenhar(true)">Fechar</button></div></div>`;
+}
+
+/* ------------------------------------------------------------------ final */
+function htmlFinais() {
+  const e = S.e;
+  const resp = { ...e.eu.finais, ...S.finaisLocais };
+  const qs = e.finais || [];
+  const prox = qs.find(q => !resp[q.id]);
+  let html = "";
+  if (prox) {
+    const k = qs.indexOf(prox);
+    html += `<div class="finais"><div class="marca">Para fechar · ${k + 1} de ${qs.length}</div>
+      <h2 class="pergunta">${esc(prox.titulo)}</h2>
+      <div class="opcoes">${prox.opcoes.map(o => `<button class="opcao" onclick="responderFinal('${prox.id}','${o.id}')">${esc(o.texto)}</button>`).join("")}</div></div>`;
+  } else {
+    html += `<div class="finais"><h2 class="pergunta">Obrigado.</h2><p class="sub" style="margin:6px 0 0">Agora olhe a tela do Meet.</p></div>`;
+  }
+  if (e.fase === "fim" && e.meus_numeros) {
+    const m = e.meus_numeros;
+    html += `<div class="finais" style="border-color:var(--linha)"><div class="marca">A sua história</div>
+      <div class="numeros"><div><b>${m.cenas}</b>cenas</div><div><b>${m.fogo}</b>🔥 seus</div></div>
+      ${m.cruzou_com.length ? `<p class="sub" style="margin:8px 0 0">Você cruzou com: <b style="color:var(--tinta)">${m.cruzou_com.map(esc).join(", ")}</b></p>` : `<p class="sub">Você não cruzou com ninguém desta vez.</p>`}</div>`;
+  }
+  return html;
+}
+async function responderFinal(q, o) {
+  S.finaisLocais[q] = o;
+  desenhar(true);
+  await api("/api/final", { q, o });
+}
+
+consultar();
+</script>
+</body>
+</html>

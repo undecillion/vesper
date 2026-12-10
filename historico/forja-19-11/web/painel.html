@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forja · painel</title>
+<style>
+:root{
+  --bg:#16110d; --bg2:#1f1813; --card:#241c16; --linha:#3a2e25;
+  --tinta:#f1e8dc; --fraca:#a8998a; --mudo:#7d6f62;
+  --brasa:#ff7a3d; --barra:#dc5f26;
+  --fogo:#dc5f26; --meio:#857b72; --sono:#4a93dc;
+  --eco:#6fb6ff; --ev:#ffd166;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tinta)}
+body{font:16px/1.45 var(--sans);min-height:100vh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input{font:inherit;color:var(--tinta)}
+header{display:flex;align-items:center;gap:18px;padding:14px 28px;border-bottom:1px solid var(--linha)}
+.marca{font:800 .9rem/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--brasa)}
+.marca::before{content:"◆ ";letter-spacing:0}
+.fase{font:700 .8rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:var(--bg2);color:var(--fraca)}
+.cont{margin-left:auto;color:var(--fraca);font-size:.95rem}
+.cont b{color:var(--tinta);font-size:1.25rem}
+.ensaio{color:var(--ev);font-weight:700;font-size:.8rem;letter-spacing:.1em}
+#palco{flex:1;padding:22px 28px 150px}
+h1,h2,h3{margin:0;line-height:1.1}
+.rot{font:700 .75rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mudo);margin-bottom:10px}
+
+/* espera */
+.espera{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center;min-height:60vh}
+.link{font:700 clamp(1.6rem,3.4vw,3rem)/1.15 var(--mono);color:var(--brasa);word-break:break-all;margin:12px 0 18px}
+.chamada{font:700 clamp(2rem,4.2vw,3.6rem)/1.05 var(--serif)}
+#qr{background:#fff;padding:14px;border-radius:14px;display:inline-block}
+.nomes{display:flex;flex-wrap:wrap;gap:8px}
+.nome{padding:8px 13px;border-radius:999px;background:var(--card);border:1px solid var(--linha);font-weight:600;animation:entra .4s ease-out}
+@keyframes entra{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+
+/* fundação */
+.grade-q{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.qcard{padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--linha)}
+.qcard h3{font:700 1.2rem/1.2 var(--serif);margin-bottom:12px}
+.hbar{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;margin:9px 0}
+.hbar .t{font-size:.92rem}
+.hbar .v{font:700 .95rem/1 var(--sans);color:var(--tinta);text-align:right;min-width:1.5em}
+.hbar .trilho{grid-column:1/-1;height:10px;border-radius:5px;background:var(--bg2)}
+.hbar .enche{height:100%;border-radius:4px;background:var(--barra);transition:width .5s;min-width:0}
+.frases{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.frase{padding:10px 14px;border-radius:14px;background:var(--bg2);border:1px dashed var(--linha);font-family:var(--serif);font-size:1.05rem;animation:entra .4s ease-out}
+.frase span{font:600 .78rem/1 var(--sans);color:var(--mudo);margin-left:6px}
+.prog{font:700 1.1rem/1 var(--sans);margin:4px 0 16px;color:var(--fraca)}
+.prog b{color:var(--brasa);font-size:1.5rem}
+
+/* forjando */
+.forjando{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.forjando h1{font:700 3.4rem/1.05 var(--serif)}
+.faiscas{display:flex;gap:12px}
+.faiscas span{width:16px;height:16px;border-radius:50%;background:var(--brasa);animation:faisca 1s infinite ease-in-out}
+.faiscas span:nth-child(2){animation-delay:.15s}.faiscas span:nth-child(3){animation-delay:.3s}
+@keyframes faisca{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-14px);opacity:1}}
+
+/* jogo */
+.tres{display:grid;grid-template-columns:1.05fr 1.1fr 1fr;gap:22px;align-items:start}
+.mundo{font:700 2.5rem/1.02 var(--serif)}
+.tag{color:var(--fraca);font-family:var(--serif);font-size:1.1rem;margin:6px 0 12px}
+.cobre{display:inline-block;font:700 .82rem/1 var(--sans);padding:7px 11px;border-radius:999px;background:rgba(123,216,143,.14);color:#7bd88f;margin-bottom:12px}
+.leis{display:grid;gap:8px}
+.lei{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--linha);font-family:var(--serif);font-size:1.02rem;line-height:1.35}
+.autoria{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{font:600 .72rem/1 var(--sans);padding:4px 7px;border-radius:999px;background:var(--bg2);color:var(--fraca)}
+.ticker{display:grid;gap:10px}
+.tk{padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--linha);animation:entra .4s ease-out}
+.tk.cruz{border-color:var(--brasa)}
+.tk .quem{font:700 .85rem/1.2 var(--sans);margin-bottom:5px}
+.tk .quem span{color:var(--mudo);font-weight:600}
+.tk .quem em{font-style:normal;color:var(--brasa)}
+.tk .tx{font-family:var(--serif);font-size:1rem;line-height:1.38;color:var(--tinta)}
+.evento-faixa{padding:12px 14px;border-radius:14px;border:2px solid var(--ev);color:var(--ev);font-weight:700;margin-bottom:10px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.num{padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--linha)}
+.num b{display:block;font:700 2.1rem/1 var(--serif);color:var(--tinta)}
+.num span{font-size:.8rem;color:var(--fraca)}
+svg text{font-family:var(--sans)}
+
+/* barras empilhadas 🔥/😐/😴 */
+.legenda{display:flex;gap:14px;font-size:.85rem;color:var(--fraca);margin-bottom:8px}
+.legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.empilha{display:grid;grid-template-columns:9.5em 1fr 6.4em;gap:6px 10px;align-items:center;margin:6px 0}
+.empilha .t{font-size:.9rem;color:var(--tinta)}
+.empilha .v{font:600 .82rem/1.2 var(--sans);color:var(--fraca);text-align:right}
+.empilha .v b{color:var(--tinta);font-size:.95rem}
+.trilho2{display:flex;gap:2px;height:16px}
+.trilho2 div{height:100%;transition:width .5s}
+.trilho2 div:first-child{border-radius:4px 0 0 4px}
+.trilho2 div:last-child{border-radius:0 4px 4px 0}
+.trilho2 div:only-child{border-radius:4px}
+.vazio{height:16px;border-radius:4px;background:var(--bg2)}
+
+/* fim */
+.fim{display:grid;grid-template-columns:1.35fr 1fr;gap:30px;align-items:start}
+.cronica h1{font:700 2.6rem/1.05 var(--serif);color:var(--brasa);margin-bottom:14px}
+.cronica p{font:1.35rem/1.55 var(--serif);margin:0}
+.bloco{padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--linha);margin-bottom:16px}
+.bloco h3{font:700 1.05rem/1.25 var(--serif);margin-bottom:8px}
+
+/* controles */
+#ctl{position:fixed;left:0;right:0;bottom:0;padding:12px 28px;background:rgba(22,17,13,.96);border-top:1px solid var(--linha);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#ctl.oculto{transform:translateY(100%)}
+.b{padding:11px 16px;border-radius:12px;background:var(--brasa);color:#1a0d05;font-weight:700}
+.b.sec{background:var(--bg2);color:var(--tinta);border:1px solid var(--linha)}
+.b[disabled]{opacity:.35;cursor:default}
+.b.ev{background:transparent;color:var(--ev);border:1px solid var(--ev);font-weight:600;max-width:17em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;font-size:.82rem;padding:9px 12px}
+#ctl select{padding:9px 10px;font-size:.8rem;max-width:15em}
+#ctl input{padding:9px 12px;border-radius:10px;border:1px solid var(--linha);background:var(--bg2);width:13em}
+#ctl .dica{color:var(--mudo);font-size:.8rem;margin-left:auto}
+.erro{color:#ff8a7a;font-weight:600}
+.semchave{max-width:34rem;margin:15vh auto;text-align:center;color:var(--fraca)}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">Forja</div>
+  <div class="fase" id="fase">—</div>
+  <div id="ensaio" class="ensaio"></div>
+  <div class="cont" id="cont"></div>
+</header>
+<div id="palco"></div>
+<div id="ctl"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+"use strict";
+const CHAVE = new URLSearchParams(location.search).get("chave");
+const $ = id => document.getElementById(id);
+let E = null, ultimo = "", ultimoCtl = "", qrFeito = null;
+const NOMES_FASE = { espera: "entrando", fundacao: "fundação do mundo", forjando: "forjando", jogo: "histórias", final: "fechando", fim: "crônica" };
+const TIPOS = [["solo", "Sozinho"], ["cruzamento", "Cruzando alguém"], ["recebido", "Mexeram comigo"], ["evento", "Evento do mundo"]];
+const TIPOS2 = [["botao", "Depois de botão"], ["escrita", "Depois de frase"]];
+
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function corta(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+
+async function admin(acao, corpo) {
+  const r = await fetch(`/api/admin/${acao}`, { method: "POST", headers: { "Content-Type": "application/json", "X-Chave": CHAVE },
+    body: JSON.stringify(corpo || {}) });
+  const j = await r.json().catch(() => ({}));
+  if (j.erro) alert(j.erro);
+  consultar();
+}
+
+async function consultar() {
+  if (!CHAVE) { $("palco").innerHTML = `<div class="semchave"><h2>Falta a chave.</h2><p>Abra o endereço do painel que o servidor imprimiu no terminal (termina em <code>?chave=…</code>).</p></div>`; return; }
+  try {
+    const r = await fetch(`/api/painel?chave=${encodeURIComponent(CHAVE)}`, { cache: "no-store" });
+    if (r.status === 403) { $("palco").innerHTML = `<div class="semchave"><h2>Chave errada.</h2></div>`; return; }
+    E = await r.json();
+  } catch { return; }
+  const s = JSON.stringify(E, (k, v) => k === "agora" ? undefined : v);
+  if (s !== ultimo) { ultimo = s; desenhar(); }
+  controles();
+}
+setInterval(consultar, 1500);
+
+function urlJogo() { return E.url || location.origin; }
+
+function desenhar() {
+  $("fase").textContent = NOMES_FASE[E.fase] || E.fase;
+  $("ensaio").textContent = E.ensaio ? "ENSAIO · SEM MODELO" : "";
+  $("cont").innerHTML = `<b>${E.n}</b> ${E.n === 1 ? "pessoa" : "pessoas"}`;
+  const f = { espera, fundacao, forjando, jogo, final: jogo, fim }[E.fase];
+  $("palco").innerHTML = f ? f() : "";
+  if (E.fase === "espera") desenharQR();
+}
+
+/* ---------------------------------------------------------------- espera */
+function espera() {
+  return `<div class="espera"><div>
+      <div class="chamada">Entre no mundo.</div>
+      <div class="link">${esc(urlJogo().replace(/^https?:\/\//, ""))}</div>
+      <p style="color:var(--fraca);font-size:1.2rem;margin:0">O link está no chat do Meet. Abra no celular ou numa aba nova, e deixe o Meet aberto.</p>
+    </div>
+    <div><div id="qr"></div>
+      <div class="rot" style="margin-top:22px">Já entraram</div>
+      <div class="nomes">${E.jogadores.map(j => `<span class="nome">${esc(j.apelido)}</span>`).join("") || `<span style="color:var(--mudo)">ninguém ainda</span>`}</div>
+    </div></div>`;
+}
+function desenharQR() {
+  const alvo = $("qr");
+  if (!alvo || typeof QRCode === "undefined") { if (alvo) alvo.style.display = "none"; return; }
+  alvo.innerHTML = "";
+  new QRCode(alvo, { text: urlJogo(), width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+}
+
+/* ---------------------------------------------------------------- fundação */
+function barras(opcoes, total) {
+  const max = Math.max(1, ...opcoes.map(o => o.votos));
+  return opcoes.map(o => `<div class="hbar" title="${esc(o.texto)}: ${o.votos} ${o.votos === 1 ? "voto" : "votos"}">
+    <span class="t">${esc(o.texto)}</span><span class="v">${o.votos}</span>
+    <div class="trilho"><div class="enche" style="width:${(o.votos / max) * 100}%"></div></div></div>`).join("");
+}
+function fundacao() {
+  const prontos = E.jogadores.filter(j => j.pronto).length;
+  return `<div class="prog"><b>${prontos}</b> de ${E.n} terminaram de fundar</div>
+    <div class="grade-q">${E.perguntas.map(p => `<div class="qcard"><h3>${esc(p.titulo)}</h3>${barras(p.opcoes)}</div>`).join("")}</div>
+    <div class="rot" style="margin-top:22px">Verdades escritas pela turma · ${E.frases.length}</div>
+    <div class="frases">${E.frases.map(f => `<div class="frase">“${esc(f.texto)}”<span>${esc(f.apelido)}</span></div>`).join("")}</div>
+    ${E.erro_global ? `<p class="erro">${esc(E.erro_global)}</p>` : ""}`;
+}
+
+/* ---------------------------------------------------------------- forjando */
+function forjando() {
+  return `<div class="forjando"><div class="faiscas"><span></span><span></span><span></span></div>
+    <h1>Forjando o mundo…</h1>
+    <p style="color:var(--fraca);font-size:1.3rem;max-width:36em">A máquina tem que fazer caber <b style="color:var(--tinta)">${E.n_contribuicoes ?? "todas as"}</b> contribuições,
+    inclusive as que brigam entre si. Nenhuma pode ficar de fora. · ${E.forjando_seg ?? 0}s</p></div>`;
+}
+
+/* ---------------------------------------------------------------- jogo */
+function htmlCanone(compacto) {
+  const c = E.canone, cob = E.cobertura || {};
+  const leis = c.leis.map(l => `<div class="lei">${esc(l.texto)}<div class="autoria">${
+    l.autores.slice(0, compacto ? 3 : 6).map(a => `<span class="chip">${esc(a)}</span>`).join("")}${
+    l.n_autores > (compacto ? 3 : 6) ? `<span class="chip">+${l.n_autores - (compacto ? 3 : 6)}</span>` : ""}</div></div>`).join("");
+  const nota = cob.reparos ? ` · ${cob.reparos} reparo` : "";
+  return `<div class="rot">O mundo da turma</div><h1 class="mundo">${esc(c.nome)}</h1><div class="tag">${esc(c.frase)}</div>
+    <div class="cobre" title="Toda opção votada e toda frase escrita aparece em pelo menos uma lei">✓ ${cob.total} de ${cob.total} contribuições cabem no mundo${nota}</div>
+    <div class="leis">${leis}</div>`;
+}
+function grafo() {
+  const nos = E.jogadores.filter(j => j.nome);
+  const W = 420, H = 300, cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 46;
+  if (!nos.length) return `<svg viewBox="0 0 ${W} ${H}" width="100%"><text x="${cx}" y="${cy}" text-anchor="middle" fill="#7d6f62">os personagens aparecem aqui</text></svg>`;
+  const pos = {};
+  nos.forEach((j, i) => { const a = -Math.PI / 2 + (2 * Math.PI * i) / nos.length; pos[j.pid] = [cx + R * Math.cos(a), cy + R * Math.sin(a), a]; });
+  const linhas = E.arestas.filter(a => pos[a.a] && pos[a.b]).map(a => {
+    const [x1, y1] = pos[a.a], [x2, y2] = pos[a.b];
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ff7a3d" stroke-opacity=".75" stroke-width="${Math.min(2 + (a.n - 1) * 1.5, 8)}" stroke-linecap="round"><title>${a.n} ${a.n === 1 ? "cruzamento" : "cruzamentos"}</title></line>`;
+  }).join("");
+  const pontos = nos.map(j => {
+    const [x, y, a] = pos[j.pid];
+    const r = Math.min(6 + j.cenas * 1.2, 15);
+    const dx = Math.cos(a) * (r + 6), dy = Math.sin(a) * (r + 6);
+    const anc = Math.abs(Math.cos(a)) < .3 ? "middle" : (Math.cos(a) > 0 ? "start" : "end");
+    const ty = y + dy + (Math.sin(a) > .3 ? 12 : (Math.sin(a) < -.3 ? -4 : 4));
+    return `<g><circle cx="${x}" cy="${y}" r="${r}" fill="${j.gerando ? "#ffb36b" : "#f1e8dc"}" stroke="#16110d" stroke-width="2"><title>${esc(j.nome)} (${esc(j.apelido)}): ${j.cenas} cenas, ${j.cruzamentos} cruzamentos</title></circle>
+      <text x="${x + dx}" y="${ty}" text-anchor="${anc}" fill="#f1e8dc" font-size="12" font-weight="700">${esc(corta(j.nome, 14))}<tspan fill="#7d6f62" font-weight="500"> ${esc(corta(j.apelido, 10))}</tspan></text></g>`;
+  }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Cruzamentos entre personagens">${linhas}${pontos}</svg>`;
+}
+function empilhadas(lista) {
+  const por = E.stats.por_tipo;
+  const leg = `<div class="legenda"><span><i style="background:var(--fogo)"></i>🔥 prendeu</span><span><i style="background:var(--meio)"></i>😐 ok</span><span><i style="background:var(--sono)"></i>😴 não prendeu</span></div>`;
+  const linhas = lista.map(([k, nome]) => {
+    const d = por[k];
+    if (!d || !d.n) return `<div class="empilha"><span class="t">${nome}</span><div class="vazio"></div><span class="v">sem dados</span></div>`;
+    const seg = [["fogo", "var(--fogo)", "🔥"], ["ok", "var(--meio)", "😐"], ["sono", "var(--sono)", "😴"]].filter(([s]) => d[s] > 0)
+      .map(([s, cor, em]) => `<div style="width:${(d[s] / d.n) * 100}%;background:${cor}" title="${nome} · ${em} ${d[s]} de ${d.n} (${Math.round(d[s] / d.n * 100)}%)"></div>`).join("");
+    return `<div class="empilha"><span class="t">${nome}</span><div class="trilho2">${seg}</div><span class="v"><b>${Math.round(d.fogo / d.n * 100)}%</b> 🔥 · n ${d.n}</span></div>`;
+  }).join("");
+  return leg + linhas;
+}
+function jogo() {
+  const st = E.stats;
+  const tk = E.ticker.slice().reverse().slice(0, 6).map(t => `<div class="tk ${t.com ? "cruz" : ""}">
+      <div class="quem">${esc(t.nome)} <span>· ${esc(t.apelido)}</span>${t.com ? ` <em>⚔ ${esc(t.com)}</em>` : ""}${t.tags.includes("evento") ? ` <em style="color:var(--ev)">⚡</em>` : ""}</div>
+      <div class="tx">${esc(corta(t.texto, 190))}</div></div>`).join("") || `<div style="color:var(--mudo)">As primeiras cenas aparecem aqui quando as pessoas escolherem quem são.</div>`;
+  const ev = E.eventos.length ? `<div class="evento-faixa">⚡ ${esc(E.eventos[E.eventos.length - 1].texto)}</div>` : "";
+  const pct = st.escolhas ? Math.round(st.escritas / st.escolhas * 100) : 0;
+  return `<div class="tres">
+    <div>${htmlCanone(true)}</div>
+    <div><div class="rot">Agora, no mundo</div>${ev}<div class="ticker">${tk}</div></div>
+    <div>
+      <div class="nums"><div class="num"><b>${st.cenas}</b><span>cenas</span></div><div class="num"><b>${st.cruzamentos}</b><span>cruzamentos</span></div><div class="num"><b>${pct}%</b><span>escolhas escritas</span></div></div>
+      <div class="rot">Quem cruzou com quem</div>${grafo()}
+      <div class="rot" style="margin-top:14px">O que prendeu, por tipo de cena</div>${empilhadas(TIPOS)}
+      ${E.fase === "final" ? `<p style="color:var(--fraca);margin-top:12px">Respostas finais: <b style="color:var(--tinta)">${E.finais.responderam}</b> de ${E.n}</p>` : ""}
+    </div></div>`;
+}
+
+/* ---------------------------------------------------------------- fim */
+function fim() {
+  const c = E.cronica || {};
+  const cron = c.gerando ? `<div class="faiscas"><span></span><span></span><span></span></div><h1 style="margin-top:18px">Escrevendo a crônica…</h1>`
+    : c.erro ? `<h1>A crônica engasgou.</h1><p class="erro">${esc(c.erro)}</p>`
+    : `<h1>${esc(c.titulo || "A crônica")}</h1><p>${esc(c.texto)}</p>`;
+  const fin = E.finais.perguntas.map(q => {
+    const cont = E.finais.contagem[q.id];
+    const opcoes = q.opcoes.map(o => ({ texto: o.texto, votos: cont[o.id] || 0 }));
+    return `<div class="bloco"><h3>${esc(q.titulo)}</h3>${barras(opcoes)}</div>`;
+  }).join("");
+  return `<div class="fim">
+    <div class="cronica"><div class="rot">${esc(E.canone ? E.canone.nome : "")}</div>${cron}
+      <div class="bloco" style="margin-top:26px"><h3>O que prendeu, por tipo de cena</h3>${empilhadas(TIPOS)}<div style="height:8px"></div>${empilhadas(TIPOS2).replace(/<div class="legenda">.*?<\/div>/, "")}</div>
+    </div>
+    <div><div class="rot">Respostas finais · ${E.finais.responderam} de ${E.n}</div>${fin}</div></div>`;
+}
+
+/* ---------------------------------------------------------------- controles */
+function controles() {
+  const ctl = $("ctl");
+  const usados = new Set(E.eventos_usados || []);
+  let html = "";
+  if (E.fase === "espera") html = `<button class="b" onclick="admin('fase',{fase:'fundacao'})">Abrir a fundação →</button>`;
+  if (E.fase === "fundacao") html = `<button class="b" onclick="admin('fase',{fase:'forjar'})">Forjar o mundo →</button>`;
+  if (E.fase === "jogo") {
+    html = (E.canone.eventos || []).map((t, i) => `<button class="b ev" ${usados.has(i) ? "disabled" : ""} onclick="admin('evento',{idx:${i}})" title="${esc(t)}">⚡ ${esc(t)}</button>`).join("")
+      + `<input id="evlivre" placeholder="ou escreva um evento…" onkeydown="if(event.key==='Enter'&&this.value.trim()){admin('evento',{texto:this.value});this.value=''}">`
+      + `<button class="b sec" onclick="admin('intervalo',{seg:${E.intervalo_evento ? 0 : 240}})">${E.intervalo_evento ? `auto ⚡ a cada ${E.intervalo_evento >= 60 ? Math.round(E.intervalo_evento / 60) + " min" : E.intervalo_evento + " s"} · desligar` : "auto ⚡ desligado · ligar"}</button>`
+      + `<button class="b" onclick="if(confirm('Fechar as histórias? Cada pessoa recebe o destino do seu personagem.'))admin('fase',{fase:'final'})">Fechar histórias →</button>`;
+  }
+  if (E.fase === "final") html = `<button class="b" onclick="admin('fase',{fase:'fim'})">Encerrar e escrever a crônica →</button>`;
+  if (E.fase === "fim") html = `<a class="b sec" href="/api/admin/exportar?chave=${encodeURIComponent(CHAVE)}" target="_blank" style="text-decoration:none">Exportar dados</a>`;
+  if (E.fase === "jogo" || E.fase === "final") {
+    html += `<select class="b sec" title="modelo das cenas (troca na hora, sem perder nada)" onchange="admin('modelo',{cena:this.value})">${
+      E.modelos_reserva.concat(E.modelos_reserva.includes(E.modelo_cena) ? [] : [E.modelo_cena]).map(m => `<option ${m === E.modelo_cena ? "selected" : ""}>${esc(m)}</option>`).join("")}</select>`;
+    if (E.falhas_recentes) html += `<span class="erro">${E.falhas_recentes} com a história engasgada</span>`;
+  }
+  html += `<button class="b sec" onclick="if(confirm('Começar uma sessão nova do zero? A atual fica salva em dados/.'))admin('reiniciar')">Nova sessão</button>`;
+  const tempo = E.t_jogo && (E.fase === "jogo" || E.fase === "final") ? ` · histórias há ${Math.floor((E.agora - E.t_jogo) / 60)} min` : "";
+  html += `<span class="dica">tecla H esconde esta barra${tempo}</span>`;
+  if (html !== ultimoCtl) {
+    const foco = document.activeElement && document.activeElement.id === "evlivre";
+    const val = $("evlivre") ? $("evlivre").value : "";
+    ctl.innerHTML = html; ultimoCtl = html;
+    if ($("evlivre")) { $("evlivre").value = val; if (foco) $("evlivre").focus(); }
+  }
+}
+document.addEventListener("keydown", ev => {
+  if (ev.target.tagName === "INPUT") return;
+  if (ev.key === "h" || ev.key === "H") $("ctl").classList.toggle("oculto");
+});
+consultar();
+</script>
+</body>
+</html>

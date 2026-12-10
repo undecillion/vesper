@@ -1,0 +1,4 @@
+# chaves e partidas locais
+.chave_openrouter
+vesper-*.json
+node_modules/
