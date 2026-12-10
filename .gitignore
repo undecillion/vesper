@@ -2,3 +2,4 @@
 .chave_openrouter
 vesper-*.json
 node_modules/
+.env

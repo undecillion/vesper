@@ -3,13 +3,13 @@
 // demonstração com escolhas de verdade (em vez da política fixa do gravar_demo.mjs).
 //
 //   node ferramentas/jogar.mjs novo     --estado P.json --humanos "Sol" [--modelo ID]
-//   node ferramentas/jogar.mjs rodada   --estado P.json (--chave-arquivo K | --ensaio)   # escreve a próxima rodada
+//   node ferramentas/jogar.mjs rodada   --estado P.json [--chave-arquivo K | --ensaio]   # escreve a próxima rodada
 //   node ferramentas/jogar.mjs ver      --estado P.json                                  # mostra a rodada atual
 //   node ferramentas/jogar.mjs escolher --estado P.json --nome Sol (--opcao 1..3 | --livre "texto") [--reacao fogo|ok|sono]
-//   node ferramentas/jogar.mjs desfecho --estado P.json (--chave-arquivo K | --ensaio)
+//   node ferramentas/jogar.mjs desfecho --estado P.json [--chave-arquivo K | --ensaio]
 //   node ferramentas/jogar.mjs embutir  --estado P.json                                  # vira a demonstração do index.html
 //
-// A chave nunca é impressa.
+// Sem --chave-arquivo, a chave vem da variável OPENROUTER_API_KEY (ver .env.example). A chave nunca é impressa.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -33,9 +33,9 @@ const palavras = t => (t || "").trim().split(/\s+/).filter(Boolean).length;
 
 function config(E) {
   if (tem("--ensaio")) return { chave: null, modelo: "ensaio", ensaio: true };
-  const k = arg("--chave-arquivo") || sair("falta --chave-arquivo ou --ensaio");
-  const chave = readFileSync(k, "utf8").replace(/^﻿/, "").trim();
-  if (!chave) sair("arquivo de chave vazio");
+  const k = arg("--chave-arquivo");
+  const chave = k ? readFileSync(k, "utf8").replace(/^﻿/, "").trim() : (process.env.OPENROUTER_API_KEY || "").trim();
+  if (!chave) sair("sem chave: use --chave-arquivo CAMINHO, a variável OPENROUTER_API_KEY ou --ensaio");
   return { chave, modelo: E.modelo, ensaio: false };
 }
 
