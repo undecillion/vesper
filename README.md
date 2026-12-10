@@ -70,6 +70,11 @@ arquivo baixado é seu.
 
 *Modo ensaio:* na tela da chave há um modo sem modelo, com texto falso, só para ver o fluxo.
 
+*Ferramentas de terminal (opcional):* `ferramentas/` joga e grava partidas sem navegador, com o mesmo
+motor da página. Precisam do Node 20 ou mais novo e de nenhuma dependência. A chave vai na variável
+`OPENROUTER_API_KEY` (copie `.env.example` para `.env` e rode com `node --env-file=.env …`) ou no
+modo `--ensaio`, sem chave. Os comandos estão no [`HANDOFF.md`](HANDOFF.md), seção 4.
+
 ## O que eu espero que aconteça
 
 Escrito antes de qualquer pessoa jogar esta versão:
@@ -104,3 +109,10 @@ Escrito antes de qualquer pessoa jogar esta versão:
 | `historico/vesper-19-11.md` | o mundo completo, a análise do que deu errado e as 29 cenas de 19/11 na íntegra (colegas anonimizados) |
 | `historico/notas-19-11.md` | os números da sessão de 19/11 |
 | `historico/forja-19-11/` | o código da versão de 19/11 (Forja): servidor Python com fundação ao vivo, cenas por jogador e painel do professor |
+| `.env.example` | o nome da variável da chave do OpenRouter, para as ferramentas de terminal |
+| `PROCESSO.md` | como o projeto foi feito, etapa por etapa: o que pedi à IA, o que aceitei, o que recusei, as ferramentas e o custo |
+| `RELATORIO-COMPLETO.md` | o relatório completo, escrito pela IA que acompanhou o projeto |
+| `HANDOFF.md` e `AGENTS.md` | para outra IA continuar o projeto: premissas, como rodar, estado, próximos passos e o teste do handoff |
+| `conversas/` | as conversas com o Claude Code que fizeram o projeto, limpas de dados pessoais (método em `conversas/LEIA-ME.md`) |
+| `apresentacao/` | os slides de 19/11 (Forja) e de 10/12 (versão final), em PDF e HTML |
+| `divulgacao/` | o texto para o grande público, a capa e as imagens com legendas |
