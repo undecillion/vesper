@@ -5,7 +5,7 @@ o que parece ter dado errado e a história na íntegra. Foi a base da versão fi
 `../REGISTRO.md`).
 - Os números da sessão e o feedback do professor estão em `notas-19-11.md`.
 - Os dados brutos (log e estado da sessão) ficaram fora do repositório.
-- Os três colegas aparecem como J1 (jogou Mirela), J2 (Iraê) e J3 (Tavo). O autor, yrv, jogou Sol.
+- Os três colegas aparecem como J1 (jogou Mirela), J2 (Iraê) e J3 (Tavo). yrv, que apresentou o experimento, jogou Sol.
 
 ## O que se notou
 
@@ -60,7 +60,7 @@ algo está vindo.
 4. Atravessar o rio Lete é proibido. Na outra margem, dizem, o Oráculo não consegue mentir.  
    ↳ Q4C «Atravessar o rio» (2 votos); Q3D «Um oráculo que mente» (2 votos)
 5. A luz cura. Por isso as sementes só germinam e os doentes só melhoram sob os lampiões do Bosque.  
-   ↳ F1 frase do autor (yrv): «A luz cura.»; Q2C «Sementes» (2 votos)
+   ↳ F1 frase de yrv: «A luz cura.»; Q2C «Sementes» (2 votos)
 6. Toda quinta-feira, todos peregrinam ao Bosque subterrâneo, onde o Oráculo fala e as sementes são abençoadas.  
    ↳ F2 frase de J1: «As quintas feiras todos devem peregrinar no bosque»; Q3D «Um oráculo que mente» (2 votos); Q1A «Uma cidade debaixo da terra» (3 votos)
 7. Os animais mudam de comportamento antes de algo importante: ratos migram, grilos calam, morcegos dançam. Os guardas os vigiam.  
@@ -87,7 +87,7 @@ algo está vindo.
 | Tavo | Contrabandista de sementes | Enriquecer vendendo sementes raras antes da quinta-feira. | Mercado de Sementes | J3 |
 | Mirela | Intérprete de mentiras | Descobrir a verdade escondida nas respostas do Oráculo. | Câmara do Oráculo | J1 |
 | Bento | Barqueiro aposentado | Ver a outra margem do Lete antes de morrer. | Margem do Lete | — |
-| Sol | Menina do sino | Sair depois do sino e ver o que acontece. | Bosque de Lampiões | yrv (autor) |
+| Sol | Menina do sino | Sair depois do sino e ver o que acontece. | Bosque de Lampiões | yrv |
 | Dona Nara | Curandeira da luz | Manter a luz do Bosque só para os doentes. | Bosque de Lampiões | — |
 | Caio | Vigia de animais | Provar que os bichos anunciam uma catástrofe. | Margem do Lete | — |
 | Ozias | Mercador de sono | Comprar nomes verdadeiros para vender noites sem sonhos. | Câmara do Oráculo | — |
@@ -127,7 +127,7 @@ Votos das cinco perguntas e a lei que usou cada opção (opções sem voto omiti
 
 Frases escritas (uma por jogador; J2 deixou em branco):
 
-- yrv (autor): «A luz cura.» → lei 5
+- yrv: «A luz cura.» → lei 5
 - J1: «As quintas feiras todos devem peregrinar no bosque» → lei 6
 - J3: «Os animais trocam de comportamento quando algo importante está para acontecer» → lei 7
 
@@ -177,7 +177,7 @@ grilos e o sino, mais uma grade com cheiro do Lete.
 
 ### Os quatro fios
 
-**Sol** (yrv, o autor, 13 cenas)
+**Sol** (yrv, 13 cenas)
 - S1: um guarda a pega no Bosque escondendo uma semente.
 - S2: ela toca o sino.
 - S3–S4: foge pelas raízes, esbarra em Iraê e lhe entrega a semente.
@@ -322,7 +322,7 @@ a receberam no fim.
 
 ## Apêndice — a história na íntegra
 
-### Sol — Menina do sino (jogada pelo autor, yrv)
+### Sol — Menina do sino (jogada por yrv)
 
 Desejo: *Sair depois do sino e ver o que acontece.* Lugar de partida: Bosque de Lampiões.
 

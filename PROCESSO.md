@@ -207,15 +207,24 @@ deu errado (F#m79 a F#m81).
    - o `HANDOFF.md` e o `AGENTS.md` (`2e15cf7`);
    - uma correção visual no jogo, achada nos prints (`292741a`);
    - a divulgação (`fe74748`);
-   - este `PROCESSO.md`, o `RELATORIO-COMPLETO.md` e o teste do handoff, nos commits seguintes.
-4. **O que aceitei:** publicar a sessão de setembro e outubro só como índice.
+   - este `PROCESSO.md` (`c4e60a2`), o `RELATORIO-COMPLETO.md` (`0221629`) e o README atualizado
+     (`c48753a`);
+   - a correção de um defeito do jogo achado no teste do handoff (`12e254c`), e o teste em si, no
+     `HANDOFF.md`.
+4. **O que aceitei:**
+   - as escolhas que a IA fez sozinha depois que interrompi as perguntas dela (E#m156): a sessão de
+     setembro e outubro sai só como índice, porque o meu universo aparece nela inteira, e a
+     divulgação sai sem assinatura;
+   - o teste automático que a IA do teste do handoff escreveu, que virou `ferramentas/testar_pagina.mjs`.
 5. **O que recusei ou mudei:** a IA abriu quatro perguntas de uma vez, sobre o repositório público,
    as conversas de outubro, outras IAs e a assinatura. Interrompi, porque antes queria resolver o link
    da página (E#m156 e E#m157).
 6. **Como conferi:**
    - busca automática nas conversas por e-mails, telefones, chaves, nomes de colegas, links privados e
      termos do universo, repetida até zerar (`conversas/LEIA-ME.md`);
-   - o teste do handoff com uma IA sem contexto (`HANDOFF.md`, seção "Teste do handoff").
+   - o teste do handoff com uma IA sem contexto, que achou um defeito real no jogo: retomar uma
+     partida sem a chave lembrada começava outra e apagava a salva. Foi corrigido, e o teste dela,
+     adaptado, passa nas 30 verificações (`12e254c`; `HANDOFF.md`, seção "Teste do handoff").
 7. **Onde travou:** nas conversas. Os registros têm o que entrou no contexto da IA, inclusive o meu
    universo, dados de colegas e textos colados do grupo. Publicar o arquivo bruto do Claude Code
    estava fora de questão, e a limpeza levou mais tempo que qualquer outra parte.
@@ -265,6 +274,9 @@ com a IA se concentrou em nove dias entre 09/09 e 27/10, em 18 e 19/11 e em 10/1
 - **A prosa da IA.** Em outubro, a prosa ficou ruim até eu ensinar o estilo por pares de amostras.
 - **O tempo.** O Forja foi construído em um dia, e a versão final em uma madrugada. O teste com o modelo
   de verdade só veio na véspera, e foi ele que salvou a sessão de 19/11.
+- **Testar o caminho que ninguém fez.** O defeito da retomada passou pela partida gravada, pelos
+  prints e pela apresentação. Só apareceu quando outra IA, sem contexto, jogou a página com uma
+  chave colada e recarregou a aba no meio.
 - **Ninguém jogou a versão final.** A turma acabou antes dela. Eu marcaria uma sessão de teste antes da
   última aula.
 - **O que eu faria diferente:** git desde o primeiro dia; um mundo público desde o começo; teste com o
@@ -273,9 +285,10 @@ com a IA se concentrou em nove dias entre 09/09 e 27/10, em 18 e 19/11 e em 10/1
 ## O que eu ainda não sei
 
 - **Se o Vésper funciona com pessoas.** A única partida foi jogada por uma IA.
-- **Se uma partida no navegador, com chave, vai do começo ao fim.** O motor é o mesmo da partida
-  gravada e o CORS do OpenRouter foi conferido, mas esse caminho nunca foi feito inteiro
-  (`HANDOFF.md`, estado atual).
+- **Se uma partida no navegador, com uma chave de verdade, vai do começo ao fim.** Cada parte foi
+  conferida em separado: com um OpenRouter falso, a página joga a partida inteira
+  (`ferramentas/testar_pagina.mjs`); o motor jogou com o modelo real pelo terminal; e o CORS foi
+  conferido. Mas o caminho inteiro nunca foi feito (`HANDOFF.md`, estado atual).
 - **Se jogar sozinho mede a pergunta.** Sozinho, os outros sete são do narrador, então "saber a
   história do outro" mede o narrador, não uma conversa entre pessoas.
 - **O que fez a diferença:** os papéis na tela ou o narrador único. As duas mudanças entraram juntas,

@@ -19,7 +19,7 @@ gerativa e coautoria · aluno `yrv`**
 - **Citações de conversa** usam as abreviações do `PROCESSO.md`: *I* é o índice de setembro e outubro,
   *F* a conversa de 18 e 19/11, *V* a de 28/11 e da manhã de 10/12, *E* a da tarde de 10/12. *F#m8* é a
   mensagem `m8` do arquivo F.
-- **O autor** aparece pelo login, `yrv`.
+- **Quem fez o projeto** aparece pelo login, `yrv`.
 
 ---
 
@@ -81,7 +81,7 @@ Horários de Brasília. Antes de 10/12 não havia repositório: o projeto nasceu
 | 10/12, 02h57 a 06h41 | Vésper: desenho (V#m86), jogo e ferramentas (V#m87 a V#m92), virada para o jogo solo (V#m93 a V#m101), "a sua noite" (V#m102 a V#m107), partida gravada (V#m117 a V#m136), slides (V#m137 a V#m141), repositório e Pages (V#m142 a V#m148). | V |
 | 10/12, 06h29 | Primeiro commit, `157b01d`, com a versão final inteira e o código de 19/11 em `historico/`. Depois, `223fb95`, que tira do REGISTRO o link do repositório, então privado. | `git log` |
 | 10/12, 8h | Apresentação de 5 minutos, presencial, sobre o que mudou desde 19/11. | `apresentacao/` |
-| 10/12, tarde | Entrega final: `13d4070` (chave por variável de ambiente), `cf9e5fb` (conversas), `f6aaf2b` (apresentações), `2e15cf7` (HANDOFF e AGENTS), `292741a` (correção visual), `fe74748` (divulgação), `c4e60a2` (PROCESSO), depois este relatório e o teste do handoff. | `git log`; E |
+| 10/12, tarde | Entrega final: `13d4070` (chave por variável de ambiente), `cf9e5fb` (conversas), `f6aaf2b` (apresentações), `2e15cf7` (HANDOFF e AGENTS), `292741a` (correção visual), `fe74748` (divulgação), `c4e60a2` (PROCESSO), `0221629` (este relatório), `c48753a` (README), `12e254c` (correção da retomada, achada no teste do handoff), depois o teste do handoff no HANDOFF e a última exportação das conversas. | `git log`; E |
 
 ---
 
@@ -145,6 +145,9 @@ Horários de Brasília. Antes de 10/12 não havia repositório: o projeto nasceu
   - `telaDestinos` (destinos, crônica, as três perguntas, "a sua noite", custo e download);
   - **guarda:** `vesper.partida` e `vesper.modelo` no `localStorage`; `vesper.chave` só se a pessoa
     marcar "lembrar";
+  - **retomada:** *Continuar a partida salva* volta ao ponto em que a partida parou. Sem a chave
+    lembrada, ou depois de um erro de chave, a `telaChave` recebe o que retomar e continua a partida
+    em vez de começar outra (corrigido em `12e254c`);
   - **atalhos de endereço:** `#demo`, `#demo:N`, `#demo:N:Nome`, `#demo:fim`, `#ensaio`;
   - **as três perguntas:** "De quem é esta história?", "Você sabe contar o que aconteceu com outro
     personagem?" e "O que mais fez as histórias parecerem uma só?";
@@ -156,7 +159,7 @@ Horários de Brasília. Antes de 10/12 não havia repositório: o projeto nasceu
 
 | pasta | o que tem |
 |---|---|
-| `ferramentas/` | `gravar_demo.mjs` (partida inteira com política fixa de escolhas, `--ensaio`, `--embutir`) e `jogar.mjs` (partida rodada a rodada, com escolhas à mão, estado num `.json`). As duas carregam o bloco `motor` do `index.html` com `new Function`. |
+| `ferramentas/` | `gravar_demo.mjs` (partida inteira com política fixa de escolhas, `--ensaio`, `--embutir`) e `jogar.mjs` (partida rodada a rodada, com escolhas à mão, estado num `.json`). As duas carregam o bloco `motor` do `index.html` com `new Function`. `testar_pagina.mjs` joga a página num navegador sem janela, com um OpenRouter falso (`openrouter_falso.js`): 30 verificações, sem rede e sem chave. |
 | `docs/` | `tela-rodada.png`, o print de uma rodada da partida gravada. |
 | `historico/` | A versão de 19/11 e os dados dela: `forja-19-11/` (código), `vesper-19-11.md` (o mundo, as 29 cenas, os destinos, a crônica, os 12 mecanismos do que deu errado) e `notas-19-11.md` (os números). Os colegas aparecem como J1, J2 e J3. |
 | `historico/forja-19-11/` | O Forja, em Python 3.10+, só com a biblioteca padrão: `servidor.py` (979 linhas; sessão, fundação, cruzamentos, eventos, túnel, registro), `motor.py` (533; prompts e chamadas), `conteudo.py` (147; perguntas e textos), `simular.py` (193; robôs que jogam), `web/jogo.html` (a tela do celular), `web/painel.html` (o painel do professor, com gráficos ao vivo), `ESTILO.md`, `README.md`. |
@@ -173,7 +176,7 @@ Horários de Brasília. Antes de 10/12 não havia repositório: o projeto nasceu
 | **Modelo de linguagem como narrador** | É a tecnologia emergente do experimento: escrever na hora, num mundo inventado pela turma, a rodada de várias pessoas, aceitando escolhas escritas. | Mesa de RPG, que precisa de um mestre humano; livro-jogo e Twine, com ramos escritos antes; MMO, com o mundo fixo do estúdio (`README.md`). |
 | **OpenRouter** | Uma chave dá acesso a vários provedores, e a API aceita chamadas de uma página (CORS conferido em 10/12). Em 18/11, `yrv` indicou "outro provedor" em vez de uma chave da Anthropic (F#m2). | Uma chave direta da Anthropic (F#m2). |
 | **Claude Sonnet 5.5** (padrão) e **Claude Haiku 5.5** | O Sonnet escreve melhor; o Haiku é mais rápido e barato. | No Forja, o Gemini Flash Lite ficou como reserva, e o GPT-5 mini saiu por levar 21 s por cena (F#m49). |
-| **Página estática, sem servidor** | A turma acabou: quem abrir o jogo vai estar sozinho ou com poucos amigos, e precisa de um link que abra (V#m86). | Servidor com a chave de `yrv` (cada visitante gastaria o crédito dela e exporia a chave); multijogador em vários aparelhos ou "modo sala" (exige servidor e alguém pagando a chave; recusado em V#m96). |
+| **Página estática, sem servidor** | A turma acabou: quem abrir o jogo vai estar sozinho ou com poucos amigos, e precisa de um link que abra (V#m86). | Servidor com a chave de `yrv` (cada visitante gastaria o crédito de `yrv`, e a chave ficaria exposta); multijogador em vários aparelhos ou "modo sala" (exige servidor e alguém pagando a chave; recusado em V#m96). |
 | **GitHub e GitHub Pages** | Repositório da entrega e site do jogo a partir do mesmo `index.html`. | Manter a pasta do Drive de outubro, que não serve de repositório e guarda o material de outubro. |
 | **Node 20** para as ferramentas | Roda o mesmo motor da página fora do navegador, para gravar a demonstração. | Reescrever o motor em Python, como no Forja. |
 | **Python 3.10+ e um túnel público** (só no Forja) | Uma sessão ao vivo com a turma no celular, com painel para o professor. | Não serve para uso público depois da aula. |
@@ -278,7 +281,14 @@ caminho com mais detalhe técnico.
 ### 10/12, tarde: a entrega
 
 - As conversas foram convertidas e limpas. Seguiram-se as apresentações em PDF, o HANDOFF, a
-  divulgação, o PROCESSO, este relatório e o teste do handoff, um commit por parte (`git log`).
+  divulgação, o PROCESSO e este relatório, um commit por parte (`git log`).
+- **O teste do handoff,** às 13h35. Uma conversa nova do Claude Code, sem contexto, recebeu uma cópia
+  do repositório e o pedido de ler o HANDOFF, rodar o projeto e propor o próximo passo.
+  - Ela jogou a página com um OpenRouter falso e achou um defeito real: retomar uma partida sem a
+    chave lembrada, ou depois de um 402, começava outra e apagava a salva.
+  - Também apontou cinco falhas do HANDOFF.
+  - Vieram em seguida a correção (`12e254c`), o teste dela adaptado
+    (`ferramentas/testar_pagina.mjs`) e o HANDOFF revisto (`HANDOFF.md`, seção "Teste do handoff").
 - `yrv` decidiu fazer os documentos antes de abrir o repositório (E#m160).
 
 ---
@@ -300,6 +310,7 @@ caminho com mais detalhe técnico.
 | O link do repositório privado dava 404 no REGISTRO | 10/12 | Saiu o link (`223fb95`). |
 | A limpeza das conversas | 10/12, tarde | Várias passagens: resumos automáticos fora; texto dos comandos fora; regras para logins de outros alunos, um código do universo e nomes de arquivos do cânone. A última busca zerou (`conversas/LEIA-ME.md`). |
 | O selo "escolhida" cobria o texto de uma opção longa | 10/12, tarde | Visto num print da divulgação e corrigido (`292741a`). |
+| Retomar uma partida sem a chave lembrada, ou depois de um 402, começava outra e apagava a salva | 10/12, tarde (teste do handoff) | A tela da chave passou a continuar a partida (`12e254c`). As 30 verificações do `ferramentas/testar_pagina.mjs` passam. |
 
 **Becos sem saída ainda abertos:**
 - a validação não impõe o limite de palavras, e uma cena da partida gravada tem 64 palavras para um
@@ -307,7 +318,8 @@ caminho com mais detalhe técnico.
 - nada confere a coerência entre os destinos: o de Iraê diz "longe de Tavo", e o de Tavo o põe ao lado
   dela;
 - uma opção marcada como [desejo] pouco tinha a ver com o desejo da Sol;
-- uma partida no navegador com chave, do começo ao fim, nunca foi feita (`HANDOFF.md`).
+- uma partida no navegador com uma chave de verdade nunca foi feita. Com o OpenRouter falso, a página
+  joga a partida inteira (`ferramentas/testar_pagina.mjs`; `HANDOFF.md`).
 
 ---
 
@@ -392,7 +404,13 @@ Está em `REGISTRO.md`, partes 2 e 3.
 - **O modo ensaio** rodou de ponta a ponta no Node (`gravar_demo.mjs --ensaio`). Uma partida de ensaio
   embutida como demonstração foi aberta no navegador até a tela do fim (V#m104).
 - **Os prints** de todas as telas foram conferidos a olho, em 10/12.
-- **O handoff** foi testado com uma IA sem contexto (`HANDOFF.md`, seção "Teste do handoff").
+- **O teste do handoff** (`HANDOFF.md`, seção "Teste do handoff"):
+  - uma IA sem contexto jogou a página num navegador sem janela, com um OpenRouter falso, e passou em
+    24 de 26 verificações;
+  - as duas falhas eram um defeito real, o da retomada;
+  - depois da correção, o teste adaptado (`ferramentas/testar_pagina.mjs`) passa nas 30
+    verificações: partida inteira, `.json` baixado, retomada com e sem "lembrar", erros 402, 500, 400
+    e `length`, duas pessoas, modo ensaio.
 
 ---
 
@@ -508,9 +526,10 @@ O Forja foi construído em um dia e a versão final numa madrugada.
 
 **Do projeto, em ordem** (`HANDOFF.md`, seção 6):
 
-1. Uma partida no navegador com uma chave de verdade, de ponta a ponta.
-2. Pessoas jogando, sozinhas ou em grupo, mandando o `.json` do fim. Comparar as três perguntas com as
-   de 19/11.
+1. Uma partida no navegador com uma chave de verdade, pelo GitHub Pages, fechando a aba no meio e
+   continuando.
+2. Pessoas jogando, sozinhas ou em grupo, mandando o `.json` do fim. Das quatro perguntas de 19/11,
+   só "você sabe contar o que aconteceu com outro personagem?" se compara direto com as três de agora.
 3. Conferir na validação o tamanho das cenas e a coerência entre os destinos.
 4. Separar as causas com um sorteio entre três condições: narrador único com cartão; narrador único
    sem cartão; um narrador por jogador.

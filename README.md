@@ -103,6 +103,7 @@ Escrito antes de qualquer pessoa jogar esta versão:
 | `index.html` | o jogo inteiro: o mundo, os prompts, a chamada ao modelo (bloco `motor`), a interface e a partida gravada |
 | `ferramentas/gravar_demo.mjs` | joga uma partida sem navegador com o mesmo motor e embute a partida no `index.html` como demonstração (`node ferramentas/gravar_demo.mjs --chave-arquivo CAMINHO --embutir`); `--ensaio` testa o fluxo sem modelo |
 | `ferramentas/jogar.mjs` | joga pelo terminal, rodada a rodada, com o mesmo motor e escolhas feitas à mão (`novo`, `rodada`, `escolher`, `desfecho`, `embutir`); a demonstração do `index.html` foi gravada assim, com a Sol |
+| `ferramentas/testar_pagina.mjs` | joga a página num navegador sem janela, com um OpenRouter falso (`ferramentas/openrouter_falso.js`), sem rede e sem chave: 30 verificações, da partida inteira à retomada |
 | `docs/tela-rodada.png` | a tela de uma rodada da partida gravada |
 | `REGISTRO.md` | o que a turma fez, o que eu mudei por causa disso e o que decidi não mudar |
 | `RELATORIO.md` | o relatório do experimento, das três versões até a resposta parcial |
