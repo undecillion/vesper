@@ -96,10 +96,10 @@ a{color:var(--luz)}
 .op:active{transform:scale(.98)}
 .op .t{display:block;font:800 .7rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
 .op.desejo .t{color:var(--luz)} .op.rival .t{color:var(--rival)} .op.cidade .t{color:var(--fungo)} .op.livre .t{color:var(--fraca)}
-.op.escolhida{border-color:var(--luz)}
+.op.escolhida{border-color:var(--luz);position:relative}
 .op[disabled]{opacity:.45;cursor:default}
 .op.escolhida,.op.escolhida[disabled]{opacity:1}
-.op.escolhida::after{content:"✓ escolhida";float:right;font:800 .7rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--luz);margin-top:-14px}
+.op.escolhida::after{content:"✓ escolhida";position:absolute;top:14px;right:16px;font:800 .7rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--luz)}
 .oque{font-size:.86rem;color:var(--fraca)}
 /* espera */
 .faiscas{display:flex;gap:8px}
