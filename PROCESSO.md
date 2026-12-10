@@ -24,6 +24,17 @@ a versão final inteira num commit só (`157b01d`), inclusive o código de 19/11
 veio antes está documentado pelas conversas e pelos arquivos de `historico/`. A partir de 10/12, cada
 parte entrou num commit próprio.
 
+**A "entrega atrasada" na página do experimento.** Quando salvei o link deste repositório na página
+do experimento, em 10/12, ela respondeu: "Salvo — depois do seu prazo, então fica registrado como
+entrega atrasada." O experimento foi entregue no prazo. O link da pasta do Drive foi salvo em 21/10
+(*I*, linha de 21/10), antes do prazo de 26/10, 23h59, e o teste com a turma aconteceu na data
+marcada, 27/10. A troca do Drive para o GitHub foi um pedido do professor, no anúncio da entrega final:
+"Quem tem o experimento fora de um repositório, ou ainda não pôs o link na página, cria o repositório
+e põe o link até a mesma data", isto é, até 13/12 (*E#m155*). A página de instruções da entrega dá o
+Drive como exemplo: "fora de um repositório (numa pasta de Drive, por exemplo)" (*E#m159*). A página
+do experimento compara a data de cada salvamento com o prazo do teste, por isso a troca aparece como
+atraso.
+
 ---
 
 ## Etapa 0 · O mapa de futuro (09 a 17/09, movimento 2)
@@ -199,7 +210,8 @@ deu errado (F#m79 a F#m81).
 
 1. **O que eu queria:** a entrega do movimento 3, no repositório do experimento (E#m155).
 2. **O que pedi, e a quem:** ao Claude Code (Claude Opus 5.5). Primeiro os documentos, depois o
-   repositório público, e eu troco o link na página do experimento (E#m157 e E#m160).
+   repositório público, e eu troco o link na página do experimento (E#m157 e E#m160). A página
+   registrou a troca como atraso; ver a nota sobre a "entrega atrasada", no começo.
 3. **O que saiu, um commit por parte:**
    - a chave pela variável de ambiente e o `.env.example` (`13d4070`);
    - as conversas limpas (`f368471`);
