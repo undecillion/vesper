@@ -294,18 +294,20 @@ com a IA se concentrou em nove dias entre 09/09 e 27/10, em 18 e 19/11 e em 10/1
 - **Testar o caminho que ninguém fez.** O defeito da retomada passou pela partida gravada, pelos
   prints e pela apresentação. Só apareceu quando outra IA, sem contexto, jogou a página com uma
   chave colada e recarregou a aba no meio.
-- **Ninguém jogou a versão final.** A turma acabou antes dela. Eu marcaria uma sessão de teste antes da
-  última aula.
+- **Ninguém de fora jogou a versão final.** A turma acabou antes dela, e só eu joguei, uma partida, na
+  apresentação. Eu marcaria uma sessão de teste antes da última aula.
 - **O que eu faria diferente:** git desde o primeiro dia; um mundo público desde o começo; teste com o
   modelo de verdade antes de qualquer slide.
 
 ## O que eu ainda não sei
 
-- **Se o Vésper funciona com pessoas.** A única partida foi jogada por uma IA.
-- **Se uma partida no navegador, com uma chave de verdade, vai do começo ao fim.** Cada parte foi
-  conferida em separado: com um OpenRouter falso, a página joga a partida inteira
-  (`ferramentas/testar_pagina.mjs`); o motor jogou com o modelo real pelo terminal; e o CORS foi
-  conferido. Mas o caminho inteiro nunca foi feito (`HANDOFF.md`, estado atual).
+- **Se o Vésper funciona com pessoas.** A partida gravada foi jogada por uma IA, e a única outra foi a
+  minha, na apresentação.
+- **Se a retomada funciona com uma chave de verdade.** Na apresentação de 10/12, joguei uma partida
+  no GitHub Pages com a minha chave, e ela funcionou; o OpenRouter lista as chamadas sob o app
+  "Vesper", de undecillion.github.io. Mas era a versão da manhã, antes da correção da retomada.
+  Fechar a aba no meio e continuar só foi conferido com um OpenRouter falso
+  (`ferramentas/testar_pagina.mjs`; `HANDOFF.md`, estado atual).
 - **Se jogar sozinho mede a pergunta.** Sozinho, os outros sete são do narrador, então "saber a
   história do outro" mede o narrador, não uma conversa entre pessoas.
 - **O que fez a diferença:** os papéis na tela ou o narrador único. As duas mudanças entraram juntas,

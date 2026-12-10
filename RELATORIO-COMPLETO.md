@@ -80,7 +80,7 @@ Horários de Brasília. Antes de 10/12 não havia repositório: o projeto nasceu
 | 28/11 | Conferência do prazo (então 03/12). | V#m82 a V#m84 |
 | 10/12, 02h57 a 06h41 | Vésper: desenho (V#m86), jogo e ferramentas (V#m87 a V#m92), virada para o jogo solo (V#m93 a V#m101), "a sua noite" (V#m102 a V#m107), partida gravada (V#m117 a V#m136), slides (V#m137 a V#m141), repositório e Pages (V#m142 a V#m148). | V |
 | 10/12, 06h29 | Primeiro commit, `157b01d`, com a versão final inteira e o código de 19/11 em `historico/`. Depois, `223fb95`, que tira do REGISTRO o link do repositório, então privado. | `git log` |
-| 10/12, 8h | Apresentação de 5 minutos, presencial, sobre o que mudou desde 19/11. | `apresentacao/` |
+| 10/12, 8h | Apresentação de 5 minutos, presencial, sobre o que mudou desde 19/11. Nela, yrv jogou uma partida no GitHub Pages com a própria chave, e ela funcionou (relato de yrv). | `apresentacao/` |
 | 10/12, tarde | Entrega final: `13d4070` (chave por variável de ambiente), `f368471` (conversas), `36aa6ce` (apresentações), `ddf30d7` (HANDOFF e AGENTS), `c344d05` (correção visual), `fba974a` (divulgação), `7ff9df2` (PROCESSO), `1656f39` (este relatório), `eac991b` (README), `d86ff11` (correção da retomada, achada no teste do handoff), depois o teste do handoff no HANDOFF e a última exportação das conversas. | `git log`; E |
 
 ---
@@ -318,8 +318,11 @@ caminho com mais detalhe técnico.
 - nada confere a coerência entre os destinos: o de Iraê diz "longe de Tavo", e o de Tavo o põe ao lado
   dela;
 - uma opção marcada como [desejo] pouco tinha a ver com o desejo da Sol;
-- uma partida no navegador com uma chave de verdade nunca foi feita. Com o OpenRouter falso, a página
-  joga a partida inteira (`ferramentas/testar_pagina.mjs`; `HANDOFF.md`).
+- a retomada com uma chave de verdade não foi feita. Na apresentação de 10/12, yrv jogou uma partida
+  no GitHub Pages com a própria chave, e ela funcionou (relato de yrv; o OpenRouter lista as chamadas
+  sob o app "Vesper", de undecillion.github.io). Mas era a versão da manhã, antes da correção da
+  retomada, e a retomada só foi conferida com o OpenRouter falso (`ferramentas/testar_pagina.mjs`;
+  `HANDOFF.md`).
 
 ---
 
@@ -392,8 +395,8 @@ Está em `REGISTRO.md`, partes 2 e 3.
 
 ### A versão final
 
-- **Não foi jogada por pessoas.** É a limitação principal (`REGISTRO.md`; `RELATORIO.md`, seção 8).
-- **A partida jogada pela IA em 10/12** é o único teste com o modelo (`RELATORIO.md`, seção 6):
+- **Não foi jogada por pessoas de fora.** Só yrv jogou, uma partida, na apresentação de 10/12. É a limitação principal (`REGISTRO.md`; `RELATORIO.md`, seção 8).
+- **A partida jogada pela IA em 10/12** é a única com o modelo cujo texto está no repositório (`RELATORIO.md`, seção 6):
   - ninguém em dois lugares;
   - o mapa batia com as cenas;
   - cada rodada partiu da anterior;
@@ -458,7 +461,7 @@ a crônica fez no fim. Os dados para confirmar ou derrubar isso não existem ain
 - `yrv` jogou e gerou metade dos cruzamentos;
 - o tipo de cena não era sorteado;
 - o 🔥 é um sinal rápido, não uma escala;
-- a versão final não foi jogada por pessoas;
+- a versão final não foi jogada por pessoas de fora, só por yrv, uma vez, na apresentação;
 - jogando sozinho, "saber a história do outro" mede o narrador, não uma conversa entre pessoas
   (`README.md`; `RELATORIO.md`, seção 8).
 
@@ -526,8 +529,8 @@ O Forja foi construído em um dia e a versão final numa madrugada.
 
 **Do projeto, em ordem** (`HANDOFF.md`, seção 6):
 
-1. Uma partida no navegador com uma chave de verdade, pelo GitHub Pages, fechando a aba no meio e
-   continuando.
+1. A retomada com uma chave de verdade, pelo GitHub Pages: fechar a aba no meio e continuar. A
+   partida com chave já funcionou no navegador, na apresentação de 10/12.
 2. Pessoas jogando, sozinhas ou em grupo, mandando o `.json` do fim. Das quatro perguntas de 19/11,
    só "você sabe contar o que aconteceu com outro personagem?" se compara direto com as três de agora.
 3. Conferir na validação o tamanho das cenas e a coerência entre os destinos.
@@ -538,7 +541,6 @@ O Forja foi construído em um dia e a versão final numa madrugada.
 7. Um juiz cego da prosa.
 
 **Da entrega, com `yrv`:**
-- trocar o link na página do experimento para este repositório;
 - ler este relatório e escrever a seção abaixo;
 - confirmar o plano e o custo do Claude Code no `PROCESSO.md`;
 - escolher a assinatura de `divulgacao/TEXTO.md` (está "sem nome").

@@ -169,14 +169,19 @@ repositório ficou público no mesmo dia. O que vier depois é continuação, n�
 - uma partida real com o Sonnet 5.5 pelo `jogar.mjs`, com o mesmo motor da página: 6 rodadas mais
   o desfecho, 7 chamadas, US$ 0,1552, cerca de 8 s por rodada;
 - o OpenRouter aceita chamadas de uma página (CORS liberado; conferido com requisições `OPTIONS`,
-  inclusive com `Origin: null`, que é a origem de uma página aberta do disco).
+  inclusive com `Origin: null`, que é a origem de uma página aberta do disco);
+- uma partida no navegador com uma chave de verdade: `yrv` jogou uma no GitHub Pages, com a própria
+  chave, durante a apresentação de 10/12, e ela funcionou (relato de `yrv`). O painel do OpenRouter
+  lista as chamadas sob o app "Vesper", de undecillion.github.io; "Vesper" é o nome que a página
+  manda no cabeçalho `X-Title`.
 
 **Pela metade:**
-- **Ninguém jogou esta versão.** Nem a turma, nem uma pessoa de fora. A única partida com o modelo
-  foi jogada pelo Claude Code, no lugar de `yrv`.
-- **Uma partida no navegador com uma chave de verdade nunca foi feita.** Cada parte foi conferida
-  em separado: o motor com o modelo real (pelo `jogar.mjs`), a página com o OpenRouter falso e o
-  CORS. O caminho inteiro continua **a confirmar**.
+- **Quase ninguém jogou esta versão.** Nem a turma, nem uma pessoa de fora. Houve duas partidas com
+  o modelo: a gravada, jogada pelo Claude Code no lugar de `yrv`, e uma de `yrv`, no GitHub Pages,
+  durante a apresentação de 10/12. Só a gravada tem o texto no repositório.
+- **A retomada com uma chave de verdade não foi feita.** A partida de `yrv` foi na versão da manhã
+  (`223fb95`), antes da correção da retomada (`d86ff11`). Fechar a aba no meio e continuar, colando
+  a chave, só foi conferido com o OpenRouter falso. Continua **a confirmar**.
 - As respostas das três perguntas do fim ficam no navegador de quem joga. Só saem se a pessoa
   baixar a partida (`.json`) e mandar o arquivo.
 - O tempo até cada escolha ("a sua noite") só é medido no navegador. O `jogar.mjs` não grava esse
@@ -194,8 +199,9 @@ repositório ficou público no mesmo dia. O que vier depois é continuação, n�
 
 ## 6. Próximos passos, em ordem
 
-1. **Uma partida no navegador com uma chave de verdade**, pelo GitHub Pages, fechando a aba no meio
-   e continuando. Fecha o item "a confirmar" acima.
+1. **A retomada com uma chave de verdade**, pelo GitHub Pages: jogar duas rodadas, fechar a aba,
+   abrir de novo e continuar, colando a chave. A partida com chave já funcionou no navegador
+   (seção 5); falta a retomada. Fecha o item "a confirmar" acima.
 2. **Pessoas jogando**, sozinhas ou em grupo, mandando o `.json` baixado no fim. Em 19/11 eram
    quatro perguntas (`historico/notas-19-11.md`), e só uma se compara direto: "você sabe contar o
    que aconteceu com outro personagem?" (em 19/11, 1 de 3). As outras mudaram:
@@ -329,5 +335,5 @@ verdade pelo GitHub Pages, fechando a aba no meio.
 
   Os três documentos que faltavam entraram em commits posteriores (`7ff9df2`, `1656f39` e
   `fba974a`).
-- **O próximo passo dela** é agora o passo 1 da seção 6. A correção já foi feita; falta a partida
-  com uma chave de verdade.
+- **O próximo passo dela** é agora o passo 1 da seção 6. A correção já foi feita, e uma partida com
+  chave já funcionou no navegador; falta a retomada com uma chave de verdade.
