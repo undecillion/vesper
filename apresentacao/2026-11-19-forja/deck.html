@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --paper:#EDE6D9; --paper-2:#E3DACB; --card:#F6F1E7;
+  --ink:#141A20; --ink-2:#4A5560; --ink-3:#7C8794;
+  --rule:#C9BFAE; --rule-2:#B4A891;
+  --r1:#1C5F52; --r2:#2B4A8C; --r3:#9A6510;
+  --dead:#A32B22;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --prose:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",
+          "TeX Gyre Pagella",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0E141A; --paper-2:#151D25; --card:#18212B;
+  --ink:#EDE6D9; --ink-2:#A9B4C0; --ink-3:#71808F;
+  --rule:#2A343E; --rule-2:#38454F;
+  --r1:#5FC2AA; --r2:#7FA4E8; --r3:#D9A445;
+  --dead:#E5786C;
+}}
+:root[data-theme="dark"]{
+  --paper:#0E141A; --paper-2:#151D25; --card:#18212B;
+  --ink:#EDE6D9; --ink-2:#A9B4C0; --ink-3:#71808F;
+  --rule:#2A343E; --rule-2:#38454F;
+  --r1:#5FC2AA; --r2:#7FA4E8; --r3:#D9A445;
+  --dead:#E5786C;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--prose);margin:0;
+  display:flex;flex-direction:column;overflow:hidden}
+.stage{flex:1;min-height:0;position:relative}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
+  padding:clamp(1.2rem,3.4vh,2.4rem) clamp(1.1rem,3.4vw,3.4rem);
+  display:none;flex-direction:column;justify-content:center}
+.slide.on{display:flex}
+.in{width:100%;max-width:1560px;margin:0 auto}
+.eyebrow{font-family:var(--mono);font-size:clamp(.62rem,.95vw,.86rem);font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);
+  padding-bottom:.5rem;border-bottom:2px solid var(--ink);
+  margin-bottom:clamp(.9rem,2.4vh,1.7rem);display:block}
+h1{font-size:clamp(2.4rem,7.6vw,6.6rem);line-height:.97;font-weight:700;
+  letter-spacing:-.028em;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.7rem,4.2vw,3.3rem);line-height:1.06;font-weight:700;
+  letter-spacing:-.02em;text-wrap:balance;margin:0 0 clamp(.7rem,2vh,1.3rem)}
+.lede{font-size:clamp(1.02rem,1.8vw,1.75rem);line-height:1.42;color:var(--ink-2);
+  max-width:34ch;margin:0}
+.lede.wide{max-width:62ch}
+.lede strong{color:var(--ink);font-weight:700}
+.lede + .lede{margin-top:clamp(.6rem,1.6vh,1.1rem)}
+em{font-style:italic}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.cover .in{max-width:1400px}
+.coverbar{display:flex;gap:.5rem;margin:clamp(1.4rem,3.4vh,2.4rem) 0}
+.coverbar span{height:10px;flex:1}
+.sub{font-family:var(--mono);font-size:clamp(.78rem,1.4vw,1.1rem);color:var(--ink-2);
+  line-height:1.7}
+.sub.quieto{color:var(--ink-3);font-size:clamp(.66rem,1vw,.88rem);
+  margin-top:clamp(.9rem,2.4vh,1.5rem)}
+.sub b{color:var(--ink-2);font-weight:700}
+.grid{display:grid;gap:clamp(.6rem,1.4vw,1.1rem)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:1fr 1fr}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g3,.g2,.g4{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--rule);
+  padding:clamp(.85rem,1.6vw,1.4rem);display:flex;flex-direction:column;gap:.55rem}
+.panel .k{font-family:var(--mono);font-size:clamp(.6rem,.9vw,.76rem);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3)}
+.panel .n{font-family:var(--mono);font-weight:700;
+  font-size:clamp(1.7rem,3.8vw,3.1rem);line-height:1;letter-spacing:-.03em}
+.panel .n.m{font-size:clamp(1.25rem,2.6vw,2.2rem)}
+.panel p{font-size:clamp(.82rem,1.05vw,1.02rem);color:var(--ink-2);margin:0;line-height:1.42}
+.n.pos{color:var(--r1)} .n.neg{color:var(--dead)} .n.mid{color:var(--r3)}
+.arr{background:var(--card);border:1px solid var(--rule);border-top:7px solid var(--ac);
+  padding:clamp(.9rem,1.7vw,1.45rem);display:flex;flex-direction:column;gap:.5rem}
+.arr .rn{font-family:var(--mono);font-size:clamp(.6rem,.9vw,.78rem);letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ac);font-weight:700}
+.arr h3{margin:0;font-size:clamp(1.05rem,1.8vw,1.5rem);line-height:1.2;font-weight:700}
+.arr p{margin:0;font-size:clamp(.8rem,1.05vw,1rem);color:var(--ink-2);line-height:1.45}
+.arr .an{font-family:var(--mono);font-size:clamp(.72rem,.95vw,.88rem);color:var(--ink-3)}
+blockquote{margin:0;padding:clamp(.9rem,2vw,1.5rem) clamp(1rem,2.4vw,1.9rem);
+  background:var(--card);border-left:7px solid var(--r2);
+  font-size:clamp(1.05rem,2.2vw,2.1rem);line-height:1.34;font-style:italic;
+  text-wrap:balance;max-width:40ch}
+.rule{height:1px;background:var(--rule);margin:clamp(.9rem,2.2vh,1.5rem) 0}
+.tag{display:inline-block;font-family:var(--mono);font-size:clamp(.58rem,.85vw,.74rem);
+  letter-spacing:.14em;text-transform:uppercase;padding:.28rem .6rem;
+  border:1px solid var(--rule-2);color:var(--ink-3);margin-right:.4rem}
+.hud{display:flex;align-items:center;gap:.8rem;padding:.5rem clamp(1.1rem,3.4vw,3.4rem);
+  border-top:1px solid var(--rule);background:var(--paper-2);flex:0 0 auto}
+.dots{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+.dots b{width:22px;height:5px;background:var(--rule-2);cursor:pointer;display:block}
+.dots b.on{background:var(--ink)}
+.hud .nn{font-family:var(--mono);font-size:.74rem;color:var(--ink-3);
+  letter-spacing:.1em;flex:0 0 auto}
+.hud button{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;
+  text-transform:uppercase;background:transparent;border:1px solid var(--rule-2);
+  color:var(--ink-2);padding:.34rem .7rem;cursor:pointer}
+.hud button:hover{border-color:var(--ink);color:var(--ink)}
+@media print{.hud{display:none}.slide{display:flex!important;position:static;page-break-after:always}}
+</style></head><body>
+
+<div class="stage" id="stage">
+
+<!-- ANTES · 1 a 7 (~4,5 min) -->
+
+<section class="slide cover on"><div class="in">
+  <span class="eyebrow">CIN0055 · Movimento 3 · Apresentação final · yrv</span>
+  <h1>Forja</h1>
+  <p class="lede" style="margin-top:clamp(.7rem,2vh,1.2rem)">Um mundo feito pela turma.
+  <strong>Uma história para cada um.</strong></p>
+  <div class="coverbar">
+    <span style="background:var(--r1)"></span>
+    <span style="background:var(--r2)"></span>
+    <span style="background:var(--r3)"></span>
+    <span style="background:var(--dead)"></span>
+  </div>
+  <p class="sub">Tema 8 — Narrativa gerativa e coautoria<br>
+  A pergunta de outubro · o que mudou · vinte minutos jogando · a resposta</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="eyebrow">A pergunta, escrita antes de construir</span>
+  <h2>Outubro: duplas, onze histórias, um mundo</h2>
+  <blockquote>Quanto de chão comum uma história gerada precisa para que duas pessoas com versões
+  diferentes consigam conversar sobre ela — o texto, a estrutura, ou só o mundo?</blockquote>
+  <p class="lede wide" style="margin-top:clamp(.9rem,2.4vh,1.6rem)">
+  Cada dupla recebeu, sem saber, uma quantidade diferente de chão comum. Eu esperava que
+  <strong>“só o mundo”</strong> falhasse, ou escorregasse para falar do mundo em vez das
+  histórias.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="eyebrow">O registro · o que a turma fez que eu não esperava</span>
+  <h2>O resumo do mundo prendeu mais que as histórias</h2>
+  <blockquote style="border-left-color:var(--r3)">Talvez prenda a parte que tem gente por trás.</blockquote>
+  <p class="lede wide" style="margin-top:clamp(.9rem,2.4vh,1.6rem)">
+  O mundo de outubro foi escrito e revisado por uma pessoa; as histórias, geradas a partir dele.
+  Eu esperava que o mundo aparecesse como sintoma de um arranjo. <strong>Ele apareceu como o que
+  mais prendeu.</strong></p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="eyebrow">O registro · o que eu mudei por causa disso</span>
+  <h2>Se o mundo prende, o mundo passa a ser de vocês</h2>
+  <div class="grid g3">
+    <div class="arr" style="--ac:var(--r3)"><span class="rn">mudou</span>
+      <h3>O mundo é da turma</h3>
+      <p>Ninguém escreve o cânone antes. Vocês votam e escrevem uma frase; a máquina tem que fazer
+      caber tudo.</p>
+      <span class="an">antes: um mundo meu, revisado</span></div>
+    <div class="arr" style="--ac:var(--r2)"><span class="rn">mudou</span>
+      <h3>As histórias se cruzam</h3>
+      <p>Uma cena sua puxa o personagem de outra pessoa, e o que aconteceu chega no celular dela.</p>
+      <span class="an">antes: duplas que só se encontravam depois</span></div>
+    <div class="arr" style="--ac:var(--r1)"><span class="rn">mudou</span>
+      <h3>Tudo curto</h3>
+      <p>Cenas de 50 palavras, um toque para reagir, três botões ou uma frase.</p>
+      <span class="an">antes: uma história de ~800 palavras</span></div>
+  </div>
+  <div class="rule"></div>
+  <p class="lede wide"><span class="tag">o que eu decidi não mudar</span>
+  Cada pessoa continua recebendo uma história gerada só para ela. <strong>É isso que a pergunta
+  testa</strong>: com a mesma história para todos, o chão comum viria de graça.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="eyebrow">A pergunta, agora</span>
+  <h2 style="max-width:34ch">Sem nenhum texto em comum, um mundo feito junto e histórias que se cruzam bastam para conversar?</h2>
+  <p class="lede wide">A pergunta de outubro levada ao extremo. E, no caminho, uma segunda:
+  <strong>o que prende?</strong></p>
+  <div class="grid g3" style="margin-top:clamp(.8rem,2.2vh,1.4rem)">
+    <div class="arr" style="--ac:var(--r1)"><span class="rn">o que é meu</span>
+      <h3>A minha história</h3>
+      <p>As minhas escolhas, o meu personagem.</p></div>
+    <div class="arr" style="--ac:var(--r2)"><span class="rn">o que é dos outros</span>
+      <h3>O cruzamento</h3>
+      <p>Quando a história de outra pessoa atravessa a minha.</p></div>
+    <div class="arr" style="--ac:var(--r3)"><span class="rn">o mundo</span>
+      <h3>O cânone</h3>
+      <p>As leis que a turma criou e os eventos que atingem todos.</p></div>
+  </div>
+  <p class="sub quieto">No meu mapa de tendências · <b>e2</b> ficção sob medida fica trivial ·
+  <b>e2.1.1</b> a conversa sobre a obra perde o referente comum · <b>e2.2.1</b> o objeto comum
+  volta como especificação reproduzível</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="eyebrow">A tecnologia emergente</span>
+  <h2 style="max-width:28ch">Geração presa a um cânone que não existia quatro minutos antes</h2>
+  <div class="grid g2">
+    <div class="arr" style="--ac:var(--r3)"><span class="rn">peça 1</span>
+      <h3>Cânone coletivo, com portão</h3>
+      <p>Toda opção votada e toda frase escrita precisa caber. A maioria vira regra; a minoria vira
+      exceção, região ou boato.</p>
+      <span class="an">um script confere se nada ficou de fora e manda reparar</span></div>
+    <div class="arr" style="--ac:var(--r2)"><span class="rn">peça 2</span>
+      <h3>Histórias que se cruzam</h3>
+      <p>Cada cena é gerada para uma pessoa, presa ao cânone, ao histórico dela, à escolha que ela
+      fez e, às vezes, ao personagem de outra.</p>
+      <span class="an">cada cena sai em ~2 segundos</span></div>
+  </div>
+  <div class="rule"></div>
+  <p class="lede wide"><span class="tag">por que não dá com madura</span>
+  Mesa de RPG faz isso, mas precisa de um mestre humano para vinte pessoas ao mesmo tempo.
+  Livro-jogo e Twine têm os ramos escritos antes. MMO tem o mundo fixo do estúdio.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="eyebrow">Agora vocês · o link está no chat</span>
+  <h2>Vinte minutos, pelo celular</h2>
+  <div class="grid g4">
+    <div class="panel"><span class="k">passo 1 · agora</span><span class="n">apelido</span>
+      <p>Abram o link no celular ou numa aba nova, e deixem o Meet aberto.</p></div>
+    <div class="panel"><span class="k">passo 2 · 3 min</span><span class="n">5 toques</span>
+      <p>Vocês fundam o mundo juntos. Uma frase, se quiserem: ela vira lei.</p></div>
+    <div class="panel"><span class="k">passo 3 · 12 min</span><span class="n">cenas</span>
+      <p>Curtas. 🔥 😐 😴, depois três botões ou uma frase. Vocês vão se cruzar, e o mundo muda
+      a cada 3 minutos.</p></div>
+    <div class="panel"><span class="k">passo 4 · 3 min</span><span class="n">destino</span>
+      <p>O fim do seu personagem, quatro toques e a crônica da turma.</p></div>
+  </div>
+  <p class="lede wide" style="margin-top:clamp(.9rem,2.4vh,1.5rem)">
+  Não há resposta certa e ninguém está sendo avaliado. <strong>Tem um detalhe do desenho que eu
+  só conto no fim</strong> — se contasse agora, vocês jogariam diferente.</p>
+</div></section>
+
+<!-- O CORTE · 8 -->
+
+<section class="slide" style="background:var(--ink);color:var(--paper)"><div class="in">
+  <span class="eyebrow" style="color:var(--paper);border-bottom-color:var(--paper);opacity:.7">
+  Pare aqui</span>
+  <h2 style="max-width:20ch">Agora vocês jogam.</h2>
+  <p class="lede wide" style="color:var(--paper);opacity:.82">
+  O resto da apresentação vem depois. <strong style="color:var(--paper)">Ele conta o que estava
+  sendo medido</strong>, e quem sabe o que está sendo medido joga para o medidor.</p>
+  <p class="sub" style="color:var(--paper);opacity:.6;margin-top:clamp(.9rem,2.4vh,1.5rem)">
+  20 minutos · o link está no chat · voltamos aqui depois da crônica</p>
+</div></section>
+
+<!-- DEPOIS · 9 a 12 (~4 min, mais ~1,5 min no painel) -->
+
+<section class="slide"><div class="in">
+  <span class="eyebrow">O que eu estava medindo</span>
+  <h2>Cada 🔥 caiu numa cena de um tipo</h2>
+  <div class="grid g4">
+    <div class="arr" style="--ac:var(--r1)"><span class="rn">o que é meu</span>
+      <h3>Sozinho</h3>
+      <p>Só a pessoa e o mundo.</p></div>
+    <div class="arr" style="--ac:var(--r2)"><span class="rn">dos outros</span>
+      <h3>Cruzando alguém</h3>
+      <p>A cena puxou o personagem de outra pessoa.</p></div>
+    <div class="arr" style="--ac:var(--r2)"><span class="rn">dos outros</span>
+      <h3>Mexeram comigo</h3>
+      <p>O eco que chegou porque alguém cruzou com você.</p></div>
+    <div class="arr" style="--ac:var(--r3)"><span class="rn">o mundo</span>
+      <h3>Evento</h3>
+      <p>A cena reagiu a algo que atingiu todos ao mesmo tempo.</p></div>
+  </div>
+  <p class="lede wide" style="margin-top:clamp(.9rem,2.4vh,1.5rem)">
+  E no fim, quatro toques. Dois pesam mais: <strong>você sabe contar o que aconteceu com o
+  personagem de outra pessoa?</strong> E a pergunta do tema: <strong>de quem é a sua
+  história?</strong></p>
+  <p class="sub quieto">os números estão no painel · 🔥 por tipo de cena · respostas finais</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="eyebrow">A resposta, mesmo que parcial</span>
+  <h2>Como ler os números de hoje</h2>
+  <div class="grid g3">
+    <div class="panel"><span class="k">se a maioria contou a história do outro</span>
+      <span class="n m pos">basta o mundo</span>
+      <p>Desde que as histórias se cruzem. O chão comum volta pelo encontro, sem nenhum texto
+      igual. É a minha aposta.</p></div>
+    <div class="panel"><span class="k">se quase ninguém contou</span>
+      <span class="n m neg">nem o mundo</span>
+      <p>Nem um mundo feito junto segura a conversa: a história particular a dissolve, como diz o
+      e2.1.1.</p></div>
+    <div class="panel"><span class="k">se o mundo prendeu mais que tudo</span>
+      <span class="n m mid">outubro, de novo</span>
+      <p>Eventos e leis acima das cenas. Com um mundo que nenhum autor revisou: talvez prenda o
+      mundo, quem quer que o escreva.</p></div>
+  </div>
+  <p class="lede wide" style="margin-top:clamp(.9rem,2.4vh,1.4rem)">
+  E se as cenas cruzadas não prenderem mais que as cenas sozinho, <strong>o encontro não era o
+  que faltava</strong>.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="eyebrow">O que isso faz com o meu mapa de tendências</span>
+  <h2>O efeito que está sendo atacado</h2>
+  <blockquote style="max-width:46ch">
+  <span class="mono" style="font-style:normal;font-size:.5em;letter-spacing:.1em">e2.1.1</span><br>
+  Com ficção sob medida, a conversa sobre a obra perde o referente comum.</blockquote>
+  <p class="lede wide" style="margin-top:clamp(.9rem,2.4vh,1.5rem)">
+  Em outubro eu testei quanto do texto precisa ser igual. Hoje ninguém leu nada igual. Se ainda
+  assim vocês souberem contar a história um do outro, <strong>o referente comum volta pelo
+  encontro, não pela semente</strong>: basta ter estado na história de alguém.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="eyebrow">Se eu tivesse mais um semestre</span>
+  <h2>O que eu faria a seguir</h2>
+  <div class="grid g2">
+    <div class="arr" style="--ac:var(--r2)"><span class="rn">causa, não correlação</span>
+      <h3>Sortear o cruzamento</h3>
+      <p>Hoje o cruzamento fica mais provável depois de duas cenas sozinho. Com sorteio, metade da
+      turma joga sem cruzar, e a diferença passa a ter causa.</p></div>
+    <div class="arr" style="--ac:var(--r1)"><span class="rn">controle de qualidade</span>
+      <h3>Um juiz cego da prosa</h3>
+      <p>Pares de cenas, sozinho contra cruzada, sem nomes: o 🔥 veio do encontro ou de cenas mais
+      bem escritas?</p></div>
+    <div class="arr" style="--ac:var(--r3)"><span class="rn">tempo</span>
+      <h3>Um mundo que dura</h3>
+      <p>O mesmo cânone por várias semanas. O referente comum se acumula ou se dissolve?</p></div>
+    <div class="arr" style="--ac:var(--dead)"><span class="rn">de volta a outubro</span>
+      <h3>Duplas depois do jogo</h3>
+      <p>Cada um conta ao outro a história do outro, e a conversa é observada, como em outubro.</p></div>
+  </div>
+</div></section>
+
+</div>
+
+<div class="hud">
+  <div class="dots" id="dots"></div>
+  <span class="nn" id="nn">1 / 12</span>
+  <button onclick="go(cur-1)">←</button>
+  <button onclick="go(cur+1)">→</button>
+</div>
+
+<script>
+var slides = [].slice.call(document.querySelectorAll(".slide"));
+var dots = document.getElementById("dots");
+var nn = document.getElementById("nn");
+var cur = 0;
+slides.forEach(function(_, i){
+  var b = document.createElement("b");
+  b.addEventListener("click", function(){ go(i); });
+  dots.appendChild(b);
+});
+function go(i){
+  if(i < 0 || i >= slides.length) return;
+  slides[cur].classList.remove("on");
+  cur = i;
+  slides[cur].classList.add("on");
+  slides[cur].scrollTop = 0;
+  [].slice.call(dots.children).forEach(function(b, k){
+    b.className = (k === cur) ? "on" : "";
+  });
+  nn.textContent = (cur + 1) + " / " + slides.length;
+  try { history.replaceState(null, "", "#" + (cur + 1)); } catch(e) {}
+}
+addEventListener("keydown", function(e){
+  if(e.key === "ArrowRight" || e.key === "PageDown" || e.key === " "){ e.preventDefault(); go(cur+1); }
+  if(e.key === "ArrowLeft"  || e.key === "PageUp"){ e.preventDefault(); go(cur-1); }
+  if(e.key === "Home"){ go(0); }
+  if(e.key === "End"){ go(slides.length-1); }
+});
+// deck.html#9 abre direto no slide 9 (para voltar depois do painel)
+go(Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1)));
+</script>
+</body></html>
