@@ -2,7 +2,7 @@
 
 **CIN0055 — Tendências em Mídia e Interação · Movimento 3 · Tema 8: narrativa gerativa e coautoria · `yrv`**
 
-**Versão final, para jogar:** https://undecillion.github.io/vesper/ · código: https://github.com/undecillion/vesper
+**Versão final, para jogar:** https://undecillion.github.io/vesper/ (o jogo inteiro é um arquivo só, o `index.html`)
 
 O experimento passou por duas sessões com a turma:
 - **27/10, o teste.** Histórias geradas por IA a partir de um mesmo cânone, escrito e revisado por
