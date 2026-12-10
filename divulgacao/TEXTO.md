@@ -27,4 +27,4 @@ Para experimentar: **undecillion.github.io/vesper**. Sem cadastro, dá para assi
 gravada. Para jogar a sua, é preciso uma chave do OpenRouter, um serviço pago de acesso a modelos de
 IA. A partida de teste custou cerca de 16 centavos de dólar.
 
-**Assinatura:** sem nome
+**Assinatura:** yrv

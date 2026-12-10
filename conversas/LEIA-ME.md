@@ -2,7 +2,7 @@
 
 O projeto inteiro foi feito em conversa com o **Claude Code**, o agente de programação da
 Anthropic que roda no terminal, em duas sessões longas: uma de setembro e outubro, outra de
-novembro e dezembro. Pelo que está registrado, nenhuma outra IA de conversa entrou no movimento 3.
+novembro e dezembro. Que eu me lembre, nenhuma outra IA de conversa entrou no movimento 3.
 Além disso, o próprio jogo chama um modelo de linguagem pelo OpenRouter (ver "O que não está aqui").
 
 | arquivo | o que tem | quando |

@@ -506,10 +506,10 @@ a crônica fez no fim. Os dados para confirmar ou derrubar isso não existem ain
 | OpenRouter, partida gravada do Vésper em 10/12 | US$ 0,1552 (7 chamadas) | o `index.html`, bloco `demo` |
 | Claude Code, sessão de setembro e outubro | cerca de US$ 289 em custo equivalente de API | registro de custo do Claude Code |
 | Claude Code, sessão de novembro e dezembro | o último registro mostra cerca de US$ 43; **não sei** se é o total da sessão | registro de custo do Claude Code |
-| GitHub Pro | plano da conta; **não sei** se pago ou por benefício de estudante | V#m144, V#m145 |
+| GitHub Pro | plano da conta; a forma de pagamento não está registrada | V#m145 |
 
-O custo equivalente de API do Claude Code não é necessariamente o que foi cobrado, porque depende do
-plano de `yrv`, e **não sei** qual é (`PROCESSO.md`).
+O custo equivalente de API do Claude Code não é o que foi cobrado: o Claude Code entrou pelo plano
+Team do Claude de `yrv`, com um assento premium e dois padrão, pago por assento (`PROCESSO.md`).
 
 **Cotas:** as duas chaves do OpenRouter tinham limite de US$ 7,50. A de 10/12 gastou US$ 0,16. A de 18
 e 19/11 gastou US$ 0,36 nos testes, mais a sessão, cujo custo não está registrado. Nas conversas
@@ -541,9 +541,7 @@ O Forja foi construído em um dia e a versão final numa madrugada.
 7. Um juiz cego da prosa.
 
 **Da entrega, com `yrv`:**
-- ler este relatório e escrever a seção abaixo;
-- confirmar o plano e o custo do Claude Code no `PROCESSO.md`;
-- escolher a assinatura de `divulgacao/TEXTO.md` (está "sem nome").
+- ler este relatório e escrever a seção abaixo.
 
 ---
 

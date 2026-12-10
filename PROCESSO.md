@@ -224,9 +224,10 @@ deu errado (F#m79 a F#m81).
    - a correção de um defeito do jogo achado no teste do handoff (`d86ff11`), e o teste em si, no
      `HANDOFF.md`.
 4. **O que aceitei:**
-   - as escolhas que a IA fez sozinha depois que interrompi as perguntas dela (E#m156): a sessão de
-     setembro e outubro sai só como índice, porque o meu universo aparece nela inteira, e a
-     divulgação sai sem assinatura;
+   - as escolhas que a IA fez sozinha depois que interrompi as perguntas dela (E#m156). Confirmei
+     depois que a sessão de setembro e outubro sai só como índice, porque o meu universo aparece nela
+     inteira, e que não usei outra IA no movimento 3, pelo que me lembro. A divulgação, que ela
+     deixou sem assinatura, assinei como `yrv`;
    - o teste automático que a IA do teste do handoff escreveu, que virou `ferramentas/testar_pagina.mjs`.
 5. **O que recusei ou mudei:** a IA abriu quatro perguntas de uma vez, sobre o repositório público,
    as conversas de outubro, outras IAs e a assinatura. Interrompi, porque antes queria resolver o link
@@ -252,7 +253,7 @@ deu errado (F#m79 a F#m81).
 
 | ferramenta | para quê | pago? | quanto |
 |---|---|---|---|
-| **Claude Code**, com Claude Opus 5 (inclusive a versão de 1 milhão de tokens), Claude Opus 5.5 e Claude Haiku 4.5 e 5.5 | tudo: mapa, ideias, os três experimentos, os documentos | **a confirmar** (plano e cota) | O Claude Code registra o custo equivalente de API: cerca de **US$ 289** na sessão de setembro e outubro; na de novembro e dezembro, o último registro mostra cerca de **US$ 43**, e não sei se ele soma a sessão inteira ou só a última retomada. Não é necessariamente o que foi cobrado: depende do plano. |
+| **Claude Code**, com Claude Opus 5 (inclusive a versão de 1 milhão de tokens), Claude Opus 5.5 e Claude Haiku 4.5 e 5.5 | tudo: mapa, ideias, os três experimentos, os documentos | sim, pelo plano Team do Claude: um assento premium e dois padrão | O Claude Code registra o custo equivalente de API: cerca de **US$ 289** na sessão de setembro e outubro; na de novembro e dezembro, o último registro mostra cerca de **US$ 43**, e não sei se ele soma a sessão inteira ou só a última retomada. Não é o que foi cobrado: o plano Team é pago por assento. |
 | **OpenRouter**, com Claude Sonnet 5.5 e Claude Haiku 5.5 | o modelo que escreve o jogo | sim, crédito pré-pago (duas chaves com limite de US$ 7,50) | testes de 18/11: US$ 0,36 (F#m49). Sessão de 19/11: não está registrado; a estimativa da véspera era de menos de US$ 0,30 (F#m49). Partida gravada de 10/12: US$ 0,1552. |
 | **GitHub**, conta Pro | o repositório e o GitHub Pages | o plano Pro (a forma de pagamento não está registrada) | — |
 | Microsoft Edge sem janela, Node 20, Python 3 | prints, ferramentas do jogo, o servidor do Forja | não | — |
