@@ -540,12 +540,8 @@ O Forja foi construído em um dia e a versão final numa madrugada.
 6. Um mundo que dura semanas.
 7. Um juiz cego da prosa.
 
-**Da entrega, com `yrv`:**
-- ler este relatório e escrever a seção abaixo.
-
 ---
 
 ## O que corrigi neste relatório
 
-*(Seção de `yrv`, escrita depois de ler o relatório: o que a IA errou, exagerou ou inventou, e como
-ficou.)*
+O relatório reflete bem a realidade dos fatos. Nada a acrescentar ou remover.
